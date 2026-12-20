@@ -3295,7 +3295,41 @@ function cmpFrEncontroPg(){
   if(cmpFrPodeMarcar())corpo+='<button class="cmp-save-btn" onclick="cmpFrMarcar('+e.numero+','+(comp?'false':'true')+')">'+(comp?'Reabrir entregável':'Marcar como concluído')+'</button>';
   else corpo+='<div class="cmp-muted">'+(comp?'Este entregável foi concluído pela equipe Saffi.':'A equipe Saffi marca este entregável quando ele for validado.')+'</div>';
   h+='<div class="cmp-pcard'+(comp?' on':'')+' nochk"><div class="cmp-pcard-h"><span class="cmp-chk cmp-chk-auto">'+(comp?'✓':'')+'</span><b>'+(comp?'Concluído':'Em andamento')+'</b></div><div class="cmp-pcard-b">'+corpo+'</div></div>';
+  h+='<div class="cmp-pcard nochk" style="margin-top:14px"><div class="cmp-pcard-h"><b>Documentos deste entregável</b></div><div class="cmp-pcard-b">'
+    +'<div id="frDocs_'+e.numero+'" class="cmp-muted">Carregando…</div>'
+    +(cmpFrPodeMarcar()?'<div style="margin-top:12px"><div class="cmp-muted" style="margin-bottom:6px">Anexe atas, apresentações, relatórios, planilhas e demais documentos desta etapa.</div><input type="file" id="frUp_'+e.numero+'" multiple style="margin-bottom:8px"><br><button class="cmp-save-btn" id="frUpBtn_'+e.numero+'" onclick="cmpFrDocsEnviar('+e.numero+')">Anexar documentos</button></div>':'')
+    +'</div></div>';
+  setTimeout(function(){cmpFrDocsCarregar(e.numero);},0);
   return h;
+}
+function cmpFrDocPrefixo(n){return ctxId()+'/franquia/'+n;}
+async function cmpFrDocsCarregar(n){
+  var box=document.getElementById('frDocs_'+n);if(!box)return;
+  try{
+    var r=await SB.storage.from('atendimentos').list(cmpFrDocPrefixo(n),{limit:200,sortBy:{column:'created_at',order:'desc'}});
+    if(r.error){box.textContent='Não consegui carregar os documentos.';return;}
+    var L=(r.data||[]).filter(function(x){return x&&x.name&&x.name!=='.emptyFolderPlaceholder';});
+    if(!L.length){box.textContent='Nenhum documento anexado ainda.';return;}
+    box.innerHTML=L.map(function(x){var nm=String(x.name).replace(/^\d+-[a-z0-9]+-/,'');var dt=x.created_at?new Date(x.created_at).toLocaleDateString('pt-BR'):'';
+      return '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--cinza-cl)"><span style="word-break:break-all"><b>'+esc(nm)+'</b>'+(dt?' <span class="cmp-muted">· '+dt+'</span>':'')+'</span><button class="cmp-save-btn" data-p="'+esc(cmpFrDocPrefixo(n)+'/'+x.name)+'" onclick="atendBaixar(this.getAttribute(\'data-p\'))">Abrir</button></div>';}).join('');
+  }catch(e){box.textContent='Falha ao carregar os documentos.';}
+}
+async function cmpFrDocsEnviar(n){
+  var inp=document.getElementById('frUp_'+n),btn=document.getElementById('frUpBtn_'+n);
+  var fs=inp&&inp.files?Array.prototype.slice.call(inp.files):[];
+  if(!fs.length){alert('Escolha ao menos um arquivo.');return;}
+  if(!ctxId()){alert('Abra o cliente para anexar.');return;}
+  if(btn){btn.disabled=true;btn.textContent='Enviando…';}
+  var falhas=[];
+  for(var i=0;i<fs.length;i++){
+    var f=fs[i];var nm=String(f.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'_').slice(-90)||'arquivo';
+    var path=cmpFrDocPrefixo(n)+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+nm;
+    try{var r=await SB.storage.from('atendimentos').upload(path,f,{upsert:false});if(r.error)falhas.push(f.name);}catch(e){falhas.push(f.name);}
+  }
+  if(btn){btn.disabled=false;btn.textContent='Anexar documentos';}
+  if(inp)inp.value='';
+  if(falhas.length)alert('Não consegui enviar: '+falhas.join(', '));
+  cmpFrDocsCarregar(n);
 }
 async function cmpFrMarcar(encNum,valor){
   if(!CAMPUS.mat)return;var v=(valor===true||valor==='true');
