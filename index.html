@@ -1102,6 +1102,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
               <option value="cft">CFT — com mentoria ao vivo</option>
               <option value="consultoria">Consultoria estratégica</option>
               <option value="bpo">BPO Financeiro/Contábil</option>
+              <option value="franquia">Franquia — projeto de estruturação</option>
             </select>
           </div>
           <div class="fld"><label>Consultor responsável</label><select id="clConsultor"><option value="">— sem consultor —</option></select></div>
@@ -1299,6 +1300,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
         <option value="cft">CFT — com mentoria ao vivo</option>
         <option value="consultoria">Consultoria estratégica</option>
         <option value="bpo">BPO Financeiro/Contábil</option>
+              <option value="franquia">Franquia — projeto de estruturação</option>
       </select>
     </div>
     <div class="field"><label>Data de início da trilha</label><input id="ceDataInicio" type="date"></div>
@@ -2980,13 +2982,14 @@ function cmpEncCompleto(n){var p=cmpProgEnc(n);return !!(p.assistiu&&p.leu&&p.re
 function cmpModEncontros(m){return (m&&m.encontros)||[];}
 function cmpModCompleto(m){var es=cmpModEncontros(m);if(!es.length)return false;return es.every(function(e){return cmpEncCompleto(e.numero);});}
 function cmpMods(){return (CAMPUS.cat&&CAMPUS.cat.modulos)||[];}
-function cmpModDesbloqueado(i){if(i<=0)return true;return cmpModCompleto(cmpMods()[i-1]);}
+function cmpFr(){return !!(CAMPUS.cat&&CAMPUS.cat.slug==='franquia');}
+function cmpModDesbloqueado(i){if(i<=0||cmpFr())return true;return cmpModCompleto(cmpMods()[i-1]);}
 function flatEnc(){var a=[];cmpMods().forEach(function(m){cmpModEncontros(m).forEach(function(e){a.push(e);});});a.sort(function(x,y){return x.numero-y.numero;});return a;}
 function cmpEncAtual(){var mods=cmpMods();for(var i=0;i<mods.length;i++){if(!cmpModDesbloqueado(i))break;var es=cmpModEncontros(mods[i]);for(var j=0;j<es.length;j++){if(!cmpEncCompleto(es[j].numero))return {mod:mods[i],enc:es[j],modIdx:i};}}if(mods.length&&mods[0].encontros&&mods[0].encontros.length)return {mod:mods[0],enc:mods[0].encontros[0],modIdx:0};return null;}
 function cmpProxEncontro(num){var a=flatEnc();for(var i=0;i<a.length;i++)if(a[i].numero>num)return a[i];return null;}
-function cmpDataEnc(semana){try{var base=new Date(((CAMPUS.mat&&CAMPUS.mat.data_inicio)||CAMPUS_TURMA_INICIO)+'T12:00:00');var dias=(semana-1)*7+(semana>=8?14:0);var d=new Date(base.getTime());d.setDate(d.getDate()+dias);return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);}catch(e){return '';}}
+function cmpDataEnc(semana){try{var base=new Date(((CAMPUS.mat&&CAMPUS.mat.data_inicio)||CAMPUS_TURMA_INICIO)+'T12:00:00');var dias=(semana-1)*7+(semana>=8&&!cmpFr()?14:0);var d=new Date(base.getTime());d.setDate(d.getDate()+dias);return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);}catch(e){return '';}}
 function cmpHoje(){var d=new Date();d.setHours(0,0,0,0);return d;}
-function cmpDataEncDate(semana){try{var base=new Date(((CAMPUS.mat&&CAMPUS.mat.data_inicio)||CAMPUS_TURMA_INICIO)+'T12:00:00');var dias=(semana-1)*7+(semana>=8?14:0);var d=new Date(base.getTime());d.setDate(d.getDate()+dias);d.setHours(0,0,0,0);return d;}catch(e){return null;}}
+function cmpDataEncDate(semana){try{var base=new Date(((CAMPUS.mat&&CAMPUS.mat.data_inicio)||CAMPUS_TURMA_INICIO)+'T12:00:00');var dias=(semana-1)*7+(semana>=8&&!cmpFr()?14:0);var d=new Date(base.getTime());d.setDate(d.getDate()+dias);d.setHours(0,0,0,0);return d;}catch(e){return null;}}
 function cmpEncAtrasado(e){if(!e||cmpEncCompleto(e.numero))return false;var d=cmpDataEncDate(e.semana);var dl=d&&new Date(d.getTime()+6048e5);return !!(dl&&dl<=cmpHoje());}
 function cmpAtrasoTotal(){var n=0;flatEnc().forEach(function(e){if(cmpEncAtrasado(e))n++;});return n;}
 function cmpDataColetivo(iso){if(!iso)return '';try{var d=new Date(iso+'T12:00:00');return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();}catch(e){return iso;}}
@@ -2996,9 +2999,10 @@ function cmpEmpresaAluno(){if(cmpAtend())return (CTX.empresa||'');return (CLIENT
 async function campusCarregar(){
   CAMPUS.carregando=true;CAMPUS.erro=null;
   try{
-    var r1=await SB.rpc('cft_campus_catalogo');CAMPUS.cat=(r1&&r1.data)||null;
     var args={};if(cmpAtend()||(typeof souMembro==='function'&&souMembro()))args.p_cliente=ctxId();
     var r2=await SB.rpc('cft_campus_minha',args);var d2=(r2&&r2.data)||{};
+    var _slug=(d2.matricula&&d2.matricula.slug)||'cft-anual';
+    var r1=await SB.rpc('cft_campus_catalogo',_slug==='cft-anual'?{}:{p_slug:_slug});CAMPUS.cat=(r1&&r1.data)||null;
     CAMPUS.mat=d2.matricula||null;CAMPUS.prog={};
     (d2.progresso||[]).forEach(function(p){CAMPUS.prog[p.encontro]={assistiu:p.assistiu,leu:p.leu,fez:p.fez,refletiu:p.refletiu,comprometeu:p.comprometeu,respostas:(p.respostas||[]),compromisso:(p.compromisso||''),leitura_pct:(p.leitura_pct||0)};});
     if(r1&&r1.error)CAMPUS.erro=r1.error.message; if(r2&&r2.error)CAMPUS.erro=r2.error.message;
@@ -3209,6 +3213,7 @@ async function cmpCapsulaRemover(id){ if(!confirm('Remover esta c\u00e1psula par
     try{var rc=await SB.rpc('cft_capsula_listar'); CAMPUS.capsulas=(rc&&rc.data)||[];}catch(e){} cmpPintar();
   }catch(e){alert('Falha ao remover.');} }
 function cmpInicio(){
+  if(cmpFr())return cmpFrInicio();
   var at=cmpEncAtual();if(!at)return '<div class="cmp-breve"><p>Programa sem conte\u00fado.</p></div>';
   var mod=at.mod,enc=at.enc,allE=flatEnc(),total=allE.length||52;
   var concl=allE.filter(function(e){return cmpEncCompleto(e.numero);}).length;
@@ -3235,6 +3240,69 @@ function cmpInicio(){
     h+='<button class="cmp-step'+(on?' on':'')+'" onclick="cmpPasso('+enc.numero+',\''+x[0]+'\','+(on?'false':'true')+')"><span class="cmp-chk">'+(on?'\u2713':'')+'</span><span class="cmp-stic">'+x[1]+'</span><span class="cmp-sttx"><b>'+x[2]+'</b><i>'+esc(x[3])+'</i></span></button>';});
   h+='<button class="cmp-btn" onclick="cmpAbrirEncontro('+mod.numero+','+enc.numero+')">Abrir encontro completo \u2192</button></div>';
   return h;
+}
+/* ===== Trilha de FRANQUIA (projeto de estruturação): entregáveis por etapa ===== */
+function cmpFrMes(sem){return Math.floor((sem-1)/4)+1;}
+function cmpFrPodeMarcar(){return !!(typeof souEquipe==='function'&&souEquipe());}
+function cmpFrInicio(){
+  var allE=flatEnc(),total=allE.length||1;
+  var concl=allE.filter(function(e){return cmpEncCompleto(e.numero);}).length;
+  var pct=Math.round(concl/total*100);
+  var pend=allE.filter(function(e){return !cmpEncCompleto(e.numero);}).slice(0,4);
+  var h='<div class="cmp-hero"><div class="cmp-hi">Olá, '+esc(cmpNomeAluno())+'</div><div class="cmp-emp">'+esc(cmpEmpresaAluno())+'</div>'
+    +'<div class="cmp-pos">Projeto de Franquia · '+concl+' de '+total+' entregáveis concluídos</div></div>';
+  var _atr=cmpAtrasoTotal(); if(_atr>0){h+='<div class="cmp-atraso"><div class="cmp-atraso-tx"><b>'+_atr+' entregável'+(_atr>1?'eis':'')+' fora do prazo do cronograma.</b> Alinhe com o seu consultor a nova data.</div></div>';}
+  h+='<div class="cmp-card cmp-prog"><div class="cmp-ring" style="--pct:'+pct+'"><div class="cmp-ring-in"><b>'+pct+'%</b><span>do projeto</span></div></div><div class="cmp-mods-wrap"><div class="cmp-mods-t">As 10 etapas do projeto</div><div class="cmp-mods">';
+  cmpMods().forEach(function(m){var st=cmpModCompleto(m)?'done':'now';
+    h+='<span class="cmp-modseg '+st+'" title="Etapa '+m.numero+': '+esc(m.titulo)+'" style="--mc:'+(m.cor||'#00BAA3')+'"></span>';});
+  h+='</div></div></div>';
+  h+='<div class="cmp-card cmp-missao"><div class="cmp-card-h"><h3>Próximos entregáveis</h3></div>';
+  if(!pend.length)h+='<div class="cmp-muted">Todos os entregáveis foram concluídos.</div>';
+  pend.forEach(function(e){var m=cmpMods().filter(function(x){return (x.encontros||[]).some(function(y){return y.numero===e.numero;});})[0];
+    h+='<button class="cmp-step" onclick="cmpAbrirEncontro('+(m?m.numero:1)+','+e.numero+')"><span class="cmp-chk"></span><span class="cmp-sttx"><b>'+esc(e.titulo)+'</b><i>'+(m?'Etapa '+m.numero+' · ':'')+'Mês '+cmpFrMes(e.semana)+'</i></span></button>';});
+  h+='<button class="cmp-btn" onclick="cmpTab(\'trilha\')">Ver todas as etapas →</button></div>';
+  return h;
+}
+function cmpFrTrilha(){
+  var h='<div class="cmp-trilha">';
+  cmpMods().forEach(function(m){var es=cmpModEncontros(m),fe=es.filter(function(e){return cmpEncCompleto(e.numero);}).length;
+    var done=cmpModCompleto(m),pct=es.length?Math.round(fe/es.length*100):0,atr=es.some(function(e){return cmpEncAtrasado(e);});
+    h+='<button class="cmp-mod '+(done?'done':'now')+'" onclick="cmpAbrirModulo('+m.numero+')">'
+      +'<span class="cmp-mod-n" style="--mc:'+(m.cor||'#00BAA3')+'">'+(done?'✓':m.numero)+'</span>'
+      +'<span class="cmp-mod-b"><span class="cmp-mod-t">Etapa '+m.numero+': '+esc(m.titulo)+(atr?'<span class="cmp-mod-atraso">Atrasado</span>':'')+'</span>'
+      +'<span class="cmp-mod-s">'+esc(m.periodo||'')+' · '+es.length+' entregáveis</span>'
+      +'<span class="cmp-mod-bar"><i style="width:'+pct+'%"></i></span><span class="cmp-mod-pct">'+fe+'/'+es.length+' entregáveis concluídos</span>'
+      +'</span></button>';});
+  return h+'</div>';
+}
+function cmpFrModuloPg(){
+  var m=cmpMods().filter(function(x){return x.numero===CAMPUS.modAberto;})[0];if(!m)return cmpFrTrilha();
+  var h='<button class="cmp-voltar" onclick="cmpVoltarTrilha()">← Etapas do projeto</button>';
+  h+='<div class="cmp-mod-head" style="--mc:'+(m.cor||'#00BAA3')+'"><h2>Etapa '+m.numero+': '+esc(m.titulo)+'</h2><div class="cmp-mod-meta">'+esc(m.periodo||'')+(m.objetivo?' · '+esc(m.objetivo):'')+'</div></div>';
+  h+='<div class="cmp-enc-list">';
+  cmpModEncontros(m).forEach(function(e){var comp=cmpEncCompleto(e.numero);
+    h+='<button class="cmp-enc'+(comp?' done':'')+'" onclick="cmpAbrirEncontro('+m.numero+','+e.numero+')"><span class="cmp-enc-chk">'+(comp?'✓':'•')+'</span>'
+      +'<span class="cmp-enc-b"><b>Mês '+cmpFrMes(e.semana)+'</b>'+(cmpEncAtrasado(e)?'<span class="cmp-enc-atraso">Atrasado</span>':'')+'<i>'+esc(e.titulo)+'</i></span><span class="cmp-arw">→</span></button>';});
+  return h+'</div>';
+}
+function cmpFrEncontroPg(){
+  var m=cmpMods().filter(function(x){return x.numero===CAMPUS.modAberto;})[0];if(!m)return cmpFrTrilha();
+  var e=cmpModEncontros(m).filter(function(x){return x.numero===CAMPUS.encAberto;})[0];if(!e)return cmpFrModuloPg();
+  var comp=cmpEncCompleto(e.numero);
+  var h='<button class="cmp-voltar" onclick="cmpAbrirModulo('+m.numero+')">← Etapa '+m.numero+'</button>';
+  h+='<div class="cmp-enc-head"><div class="cmp-enc-sub">Entregável · Mês '+cmpFrMes(e.semana)+' do projeto</div><h2>'+esc(e.titulo)+'</h2><div class="cmp-enc-mod">Etapa '+m.numero+': '+esc(m.titulo)+'</div></div>';
+  var corpo=(e.tarefa?'<div style="margin-bottom:10px">'+esc(e.tarefa)+'</div>':'');
+  if(cmpFrPodeMarcar())corpo+='<button class="cmp-save-btn" onclick="cmpFrMarcar('+e.numero+','+(comp?'false':'true')+')">'+(comp?'Reabrir entregável':'Marcar como concluído')+'</button>';
+  else corpo+='<div class="cmp-muted">'+(comp?'Este entregável foi concluído pela equipe Saffi.':'A equipe Saffi marca este entregável quando ele for validado.')+'</div>';
+  h+='<div class="cmp-pcard'+(comp?' on':'')+' nochk"><div class="cmp-pcard-h"><span class="cmp-chk cmp-chk-auto">'+(comp?'✓':'')+'</span><b>'+(comp?'Concluído':'Em andamento')+'</b></div><div class="cmp-pcard-b">'+corpo+'</div></div>';
+  return h;
+}
+async function cmpFrMarcar(encNum,valor){
+  if(!CAMPUS.mat)return;var v=(valor===true||valor==='true');
+  try{var r=await SB.rpc('cft_campus_entregavel',{p_matricula:CAMPUS.mat.id,p_encontro_num:encNum,p_valor:v});
+    if(r.error||!(r.data&&r.data.ok)){alert((r.data&&r.data.erro)||'Não consegui salvar.');return;}
+    CAMPUS.prog[encNum]=CAMPUS.prog[encNum]||{};['assistiu','leu','fez','refletiu','comprometeu'].forEach(function(k){CAMPUS.prog[encNum][k]=v;});cmpPintar();
+  }catch(e){alert('Falha de conexão.');}
 }
 async function cmpPasso(encNum,passo,valor){
   if(!CAMPUS.mat)return;var v=(valor===true||valor==='true');
@@ -3283,6 +3351,7 @@ async function cmpSalvarComp(encNum,silencioso){
 }
 var CMP_LOCK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#64748b" stroke-width="2" style="display:block"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>';
 function cmpTrilha(){
+  if(cmpFr())return cmpFrTrilha();
   var mods=cmpMods();var h='<div class="cmp-trilha">';
   mods.forEach(function(m,i){var done=cmpModCompleto(m),unlocked=cmpModDesbloqueado(i);var _matr=unlocked&&cmpModEncontros(m).some(function(e){return cmpEncAtrasado(e);});
     var es=cmpModEncontros(m),fe=es.filter(function(e){return cmpEncCompleto(e.numero);}).length;
@@ -3298,6 +3367,7 @@ function cmpTrilha(){
 function cmpAbrirModulo(num){CAMPUS.modAberto=num;CAMPUS.encAberto=null;CAMPUS_VIEW='trilha';cmpPintar();window.scrollTo(0,0);}
 function cmpVoltarTrilha(){CAMPUS.modAberto=null;CAMPUS.encAberto=null;cmpPintar();window.scrollTo(0,0);}
 function cmpModuloPg(){
+  if(cmpFr())return cmpFrModuloPg();
   var mods=cmpMods();var idx=mods.map(function(m){return m.numero;}).indexOf(CAMPUS.modAberto);var m=mods[idx];
   if(!m)return cmpTrilha();
   var unlocked=cmpModDesbloqueado(idx),es=cmpModEncontros(m);
@@ -3321,6 +3391,7 @@ function cmpPassoCard(e,passo,ic,titulo,corpo,noChk){var on=cmpProgEnc(e.numero)
 function toggleNav(){var a=document.getElementById('app');if(!a)return;var o=a.classList.toggle('navopen');var b=document.getElementById('navBackdrop');if(!b){b=document.createElement('div');b.id='navBackdrop';b.className='nav-backdrop';b.onclick=toggleNav;a.appendChild(b);}b.style.display=o?'block':'none';if(o&&!window.__navWired){window.__navWired=1;var sb=document.querySelector('.sidebar');if(sb)sb.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.nav-item');if(t&&document.getElementById('app').classList.contains('navopen'))toggleNav();});}}
 function cmpCapsulaSemana(sem){var L=(CAMPUS.capsulas||[]);sem=Number(sem);for(var i=0;i<L.length;i++){if(Number(L[i].semana)===sem)return L[i];}return null;}
 function cmpEncontroPg(){
+  if(cmpFr())return cmpFrEncontroPg();
   var mods=cmpMods();var m=mods.filter(function(x){return x.numero===CAMPUS.modAberto;})[0];if(!m)return cmpTrilha();
   var e=cmpModEncontros(m).filter(function(x){return x.numero===CAMPUS.encAberto;})[0];if(!e)return cmpModuloPg();
   var total=flatEnc().length||52;
@@ -4287,7 +4358,7 @@ async function clCriar(){
     var d=r.data||{};
     if(!d.ok)return authMsg('clMsg',d.erro||'Não foi possível cadastrar.');
     authMsg('clMsg',(d.novo?'Cliente cadastrado':'Cliente já existia e foi atualizado')+': <b>'+d.email+'</b>. Agora ele deve entrar no site e clicar em <b>Criar acesso</b> com esse mesmo e-mail.','ok');
-    try{await SB.rpc('cft_campus_definir_inicio',{p_email:(d.email||email),p_data_inicio:_di});}catch(_e){}
+    try{var _ai={p_email:(d.email||email),p_data_inicio:_di};if(((document.getElementById('clPlano')||{}).value)==='franquia')_ai.p_slug='franquia';await SB.rpc('cft_campus_definir_inicio',_ai);}catch(_e){}
     ['clNome','clEmail','clFone','clConsultor','clDataInicio'].forEach(function(k){var e=document.getElementById(k);if(e)e.value='';});
     clListar();
   }catch(e){authMsg('clMsg','Falha de conexão. Tente de novo.');}
@@ -4422,7 +4493,7 @@ async function clEditSalvar(){
         if(confirm('E-mail atualizado. Enviar o convite de acesso para '+_emNovo+' agora?')){ try{await SB.auth.signInWithOtp({email:_emNovo,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});}catch(_e){} }
       }catch(_e){authMsg('ceMsg','Falha ao mudar o e-mail.');return;}
     }
-    var _di=((document.getElementById('ceDataInicio')||{}).value||'');var _em=_emOld||_emNovo;if(_di&&_em){try{await SB.rpc('cft_campus_definir_inicio',{p_email:_em,p_data_inicio:_di});}catch(_e){}}
+    var _di=((document.getElementById('ceDataInicio')||{}).value||'');var _em=_emOld||_emNovo;if(_di&&_em){try{var _ae={p_email:_em,p_data_inicio:_di};if(((document.getElementById('cePlano')||{}).value)==='franquia')_ae.p_slug='franquia';await SB.rpc('cft_campus_definir_inicio',_ae);}catch(_e){}}
     authMsg('ceMsg','Dados atualizados!','ok');fecharClEdit();refreshClientesView();
   }catch(e){authMsg('ceMsg','Falha de conex\u00e3o.');}
 }
@@ -4678,7 +4749,7 @@ async function renderConsole(){
         +'<input id="csEmail" type="email" placeholder="email@empresa.com *" style="flex:1 1 180px;border:1px solid var(--cinza-cl);border-radius:10px;padding:11px;font-family:inherit"></div>'
       +'<div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">'
         +'<input id="csFone" placeholder="WhatsApp" style="flex:1 1 150px;border:1px solid var(--cinza-cl);border-radius:10px;padding:11px;font-family:inherit">'+'<input id="csDataInicio" type="date" title="Data de in\u00edcio da trilha (obrigat\u00f3rio)" style="flex:1 1 150px;border:1px solid var(--cinza-cl);border-radius:10px;padding:11px;font-family:inherit">'
-        +'<select id="csPlano" style="flex:1 1 170px;border:1px solid var(--cinza-cl);border-radius:10px;padding:11px;font-family:inherit"><option value="light">CFT Light</option><option value="cft">CFT — mentoria</option><option value="consultoria">Consultoria</option><option value="bpo">BPO</option></select>'
+        +'<select id="csPlano" style="flex:1 1 170px;border:1px solid var(--cinza-cl);border-radius:10px;padding:11px;font-family:inherit"><option value="light">CFT Light</option><option value="cft">CFT — mentoria</option><option value="consultoria">Consultoria</option><option value="bpo">BPO</option><option value="franquia">Franquia</option></select>'
         +'<button class="btn btn-primary" onclick="consCriar()">Cadastrar</button></div>'
       +'<div class="auth-msg" id="csMsg"></div></div></div>';
   CLI_LIST=L; CLI_DONO=false; cliInit();
@@ -4721,7 +4792,7 @@ async function consCriar(){
     if(r.error){authMsg('csMsg','Erro: '+r.error.message);return;}
     var d=r.data||{};if(!d.ok){authMsg('csMsg',d.erro||'Não foi possível cadastrar.');return;}
     authMsg('csMsg',(d.novo?'Cliente cadastrado':'Cliente já existia e foi vinculado a você')+': <b>'+esc(d.email||email)+'</b>. Peça para ele entrar no site e clicar em Criar acesso com esse mesmo e-mail.','ok');
-    try{await SB.rpc('cft_campus_definir_inicio',{p_email:(d.email||email),p_data_inicio:_di});}catch(_e){}
+    try{var _ai={p_email:(d.email||email),p_data_inicio:_di};if(((document.getElementById('csPlano')||{}).value)==='franquia')_ai.p_slug='franquia';await SB.rpc('cft_campus_definir_inicio',_ai);}catch(_e){}
     ['csNome','csEmail','csFone','csDataInicio'].forEach(function(k){var e=document.getElementById(k);if(e)e.value='';});
     renderConsole();
   }catch(e){authMsg('csMsg','Falha de conexão. Tente de novo.');}
@@ -4999,7 +5070,7 @@ function cliPainelOcupacao(){
   rows.forEach(function(r){
     var pct=Math.min(100,Math.round(r.n/meta*100)), cls=cliFaixa(r.n), sel=(String(CLI_CONS).toLowerCase()===r.email);
     var tag=(r.n>meta)?('acima +'+(r.n-meta)):((r.n===meta)?'meta atingida':((meta-r.n)+' vaga'+((meta-r.n)===1?'':'s')));
-    h+='<div class="ocp-row'+(sel?' sel':'')+'" onclick="cliConsFiltro(\''+r.email+'\')">'
+    h+='<div class="ocp-row'+(sel?' sel':'')+'" data-e="'+esc(r.email)+'" onclick="cliConsFiltro(this.getAttribute(\'data-e\'))">'
       +'<div class="ocp-nm">'+esc(r.nome)+'</div>'
       +'<div class="ocp-bar"><i class="'+cls+'" style="width:'+pct+'%"></i></div>'
       +'<div class="ocp-ct '+cls+'">'+r.n+'/'+meta+'</div>'
