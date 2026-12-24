@@ -457,6 +457,21 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
 .cmp-brand{color:var(--c-ink);font-size:16px}
 .cmp-beta{background:var(--c-lm);color:#2C2C2C;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:4px;text-transform:uppercase}
 .cmp-tema{background:transparent;border:1px solid var(--c-line);color:var(--c-ink);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.tl-pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;align-self:center}
+.tl-prev{background:#2563EB}.tl-exec{background:#15803D}.tl-late{background:#B3261E}.tl-ok{background:#6B7280}
+.tl-leg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tl-row{display:flex;gap:8px;align-items:stretch}.tl-row .cmp-mod{flex:1}
+.tl-mv{display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:grab}
+.tl-mv button{background:var(--c-card);border:1px solid var(--c-line);color:var(--c-sub);border-radius:8px;width:30px;height:30px;cursor:pointer}.tl-mv button:disabled{opacity:.3;cursor:default}
+.tl-datas{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.tl-datas span{display:block;font-size:11.5px;color:var(--c-sub)}.tl-datas input{padding:8px;border:1px solid var(--c-line);border-radius:9px;font-family:inherit;background:var(--c-card);color:var(--c-ink)}
+.tl-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.gt-scroll{overflow-x:auto;margin-top:12px}.gt{min-width:640px}
+.gt-l{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--c-line);background:none;color:var(--c-ink);font-family:inherit;font-size:12px;text-align:left;padding:0;min-height:30px;cursor:pointer}
+.gt-head{cursor:default;color:var(--c-sub);font-weight:700}
+.gt-n{flex:0 0 170px}.gt-d{flex:0 0 66px;color:var(--c-sub);font-size:11px}
+.gt-t{flex:1;position:relative;align-self:stretch;min-height:30px}.gt-t i{position:absolute;top:8px;height:14px;border-radius:4px}.gt-t span{position:absolute;top:8px;font-size:11px;padding-left:3px;border-left:1px solid var(--c-line)}
+.gt-hoje{position:absolute;top:0;bottom:0;width:2px;background:var(--c-ink);opacity:.45}
+.gt-fase{font-weight:800;font-size:12px;padding:10px 0 4px}
 .cmp-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
 .cmp-tab{flex:0 0 auto;background:var(--c-card);border:1px solid var(--c-line);color:var(--c-sub);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
 .cmp-tab.on{background:var(--c-tld);border-color:var(--c-tld);color:#fff}
@@ -1416,7 +1431,7 @@ function backToSignup(){document.getElementById('paymentView').classList.add('hi
 // ===== Modo teste (bypass do travamento de vídeo) — só para acessos admin =====
 const ADMIN_EMAILS=[]; // modo teste desativado na versão pública
 function isAdmin(){var e1=((document.getElementById('suMail')||{}).value||'');var e2=((document.getElementById('liMail')||{}).value||'');var e=(e1||e2).trim().toLowerCase();return ADMIN_EMAILS.indexOf(e)>-1 ;}
-const titles={home:['Bem-vindo','Vamos montar o retrato financeiro do seu negócio.'],wizard:['Novo relatório','Envie seus dados — a gente organiza o resto.'],review:['Classificação','Confira como classificamos seus lançamentos.'],report:['Meu DRE & Fluxo de Caixa','Seu retrato financeiro e o próximo passo.'],diad:['Dia D — dias de caixa','Quanto tempo seu caixa aguenta antes do cheque especial.'],plano:['Plano de Ação','Suas pendências reunidas num lugar só.'],dossie:['Dossiê Bancário','O documento que você leva ao gerente para negociar crédito.'],aposent:['Aposentadoria do Empresário','Transformar o lucro da empresa em independência financeira.'],patrim:['Meu Patrimônio','Tudo o que você já construiu, em um lugar só.'],clientes:['Clientes','Cadastro e acesso dos clientes Saffi.'],evolucao:['Evolução do cliente','Como os números evoluem a cada diagnóstico.'],capacita:['Capacitação','Cursos e vídeos curtos para destravar a técnica e a inteligência emocional do seu negócio.'],tarefas:['Minhas Tarefas','Suas entregas da semana — marque o que concluiu, a gente acompanha.'],campus:['CFT Academy','O portal do seu programa anual — sua faculdade da empresa.'],ferramentas:['Ferramentas','Suas ferramentas financeiras — DRE, caixa, dossiê, patrimônio e mais.'],console:['Meus Clientes','Escolha um cliente para atender e gerencie a sua carteira.'],capconsultor:['Meu Plano Carreira','Seu desenvolvimento como consultor Saffi — trilha, competências e meta de carteira.']};
+const titles={home:['Bem-vindo','Vamos montar o retrato financeiro do seu negócio.'],wizard:['Novo relatório','Envie seus dados — a gente organiza o resto.'],review:['Classificação','Confira como classificamos seus lançamentos.'],report:['Meu DRE & Fluxo de Caixa','Seu retrato financeiro e o próximo passo.'],diad:['Dia D — dias de caixa','Quanto tempo seu caixa aguenta antes do cheque especial.'],plano:['Plano de Ação','Suas pendências reunidas num lugar só.'],dossie:['Dossiê Bancário','O documento que você leva ao gerente para negociar crédito.'],aposent:['Aposentadoria do Empresário','Transformar o lucro da empresa em independência financeira.'],patrim:['Meu Patrimônio','Tudo o que você já construiu, em um lugar só.'],clientes:['Clientes','Cadastro e acesso dos clientes Saffi.'],evolucao:['Evolução do cliente','Como os números evoluem a cada diagnóstico.'],capacita:['Capacitação','Cursos e vídeos curtos para destravar a técnica e a inteligência emocional do seu negócio.'],tarefas:['Minhas Tarefas','Suas entregas da semana — marque o que concluiu, a gente acompanha.'],campus:['CFT Academy','A trilha da sua empresa: entregas, prazos e documentos.'],ferramentas:['Ferramentas','Suas ferramentas financeiras — DRE, caixa, dossiê, patrimônio e mais.'],console:['Meus Clientes','Escolha um cliente para atender e gerencie a sua carteira.'],capconsultor:['Meu Plano Carreira','Seu desenvolvimento como consultor Saffi — trilha, competências e meta de carteira.']};
 function go(v){['home','wizard','review','report','diad','plano','dossie','aposent','patrim','clientes','evolucao','capacita','tarefas','campus','ferramentas','console','capconsultor'].forEach(x=>document.getElementById('v-'+x).classList.add('hidden'));document.getElementById('v-'+v).classList.remove('hidden');var navAtivo=(['wizard','report','evolucao','patrim','aposent','plano','dossie','capacita','diad','review'].indexOf(v)>-1)?'ferramentas':v;document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===navAtivo));if(typeof marcarSubtabs==='function')marcarSubtabs(v);document.getElementById('pgTitle').textContent=titles[v][0];document.getElementById('pgSub').textContent=titles[v][1];window.scrollTo(0,0);if(v==='wizard'&&typeof refreshGates==='function')refreshGates();if(v==='review')buildClsRows();if(v==='report'){renderReport();ensureChat();}if(v==='diad')renderDiaD();if(v==='dossie')renderDossie();if(v==='plano')renderPlano();if(v==='patrim')renderPatrim();if(v==='aposent')renderAposent();if(v==='clientes')renderClientes();if(v==='evolucao')renderEvolucao();if(v==='capacita')renderCapacita();if(v==='tarefas')renderTarefas();if(v==='campus')renderCampus();if(v==='ferramentas')renderFerramentas();if(v==='console')renderConsole();if(v==='capconsultor')renderCapConsultor();}
 function toggleSidebar(){const app=document.getElementById('app');app.classList.toggle('collapsed');document.querySelector('.collapse-btn').textContent=app.classList.contains('collapsed')?'›':'‹';}
 
@@ -2772,13 +2787,13 @@ async function renderTarefas(){
   var r;try{r=await SB.from('cft_tarefas').select('*').eq('cliente_id',ctxId()).order('prazo').order('ordem');}catch(e){r={error:e};}
   if(r&&r.error){host.innerHTML='<div class="gate-block"><h3>Tarefas indisponíveis</h3><p>Confira se a Fase 14 do banco foi aplicada.</p></div>';return;}
   TK_ALL=(r&&r.data)||[];
-  try{ if(typeof campusSemanasCarregar==='function')await campusSemanasCarregar(); var _ra=await SB.rpc('cft_campus_atraso'); var _row=((_ra&&_ra.data)||[]).filter(function(x){return x.cliente_id===ctxId();})[0]; TK_ATRASO=(_row&&typeof atrasoPorData==='function')?atrasoPorData(_row.data_inicio,_row.concluidos):0; TK_INICIO=(_row&&_row.data_inicio)||null; }catch(e){TK_ATRASO=0;TK_INICIO=null;}
+  try{ var _ra=await SB.rpc('cft_trilha_atraso'); var _row=((_ra&&_ra.data)||[]).filter(function(x){return x.cliente_id===ctxId();})[0]; TK_ATRASO=(_row&&_row.atrasadas)||0; TK_INICIO=(_row&&_row.data_inicio)||null; }catch(e){TK_ATRASO=0;TK_INICIO=null;}
   TK_FOTO='';try{var _ce=await SB.rpc('cft_carteira_extra');var _cr=((_ce&&_ce.data)||[]).filter(function(x){return x.cliente_id===ctxId()||x.id===ctxId();})[0];TK_FOTO=(_cr&&_cr.foto)||((window.CLIENTE&&CLIENTE.id===ctxId()&&CLIENTE.foto)||'');}catch(_e){TK_FOTO=(window.CLIENTE&&CLIENTE.foto)||'';}
   TK_MEMBROS=[];try{var _rm=await SB.rpc('cft_membro_listar',{p_cliente:ctxId()});TK_MEMBROS=(_rm&&_rm.data)||[];}catch(_e){TK_MEMBROS=[];}
   TK_SAFFI=[];try{var _rs=await SB.rpc('cft_responsaveis',{p_cliente:ctxId()});TK_SAFFI=(_rs&&_rs.data)||[];}catch(_e){TK_SAFFI=[];}
   tkPintar();
 }
-function tkSemanaTrilha(){ if(!TK_INICIO)return 0; var hoje=new Date();hoje.setHours(0,0,0,0); var n=0; for(var s=1;s<=52;s++){ var d=(typeof cliDataFromISO==='function')?cliDataFromISO(TK_INICIO,s):new Date(String(TK_INICIO).slice(0,10)+'T12:00:00'); if(d&&!isNaN(d)&&d<=hoje)n=s; else break; } return n>0?n:1; }
+function tkSemanaTrilha(){ if(!TK_INICIO)return 0; var n=Math.floor((Date.now()-new Date(String(TK_INICIO).slice(0,10)+'T00:00:00').getTime())/6048e5)+1; return Math.max(1,Math.min(52,n)); }
 function tkEmpresaNome(){return (window.CTX&&(CTX.empresa||CTX.nome))||(window.CLIENTE&&(CLIENTE.empresa||CLIENTE.nome))||'';}
 function tkRespOptsHTML(membros,empresa,sel,saffi,empEmail){sel=sel||'';var opts=[{l:'Dono/Empresa'+(empresa?(' — '+empresa):''),e:(empEmail||'')}];(membros||[]).forEach(function(m){opts.push({l:(m.nome||m.email||'')+(m.cargo?(' — '+m.cargo):''),e:(m.email||'')});});if(saffi&&saffi.length){saffi.forEach(function(s){opts.push({l:(s.nome||s.email||'')+' (Saffi)',e:(s.email||'')});});}else{opts.push({l:'Consultoria Saffi',e:''});}var seen=false,html='<option value="">— quem é o responsável? —</option>';opts.forEach(function(o){var s=(o.l===sel);if(s)seen=true;html+='<option value="'+esc(o.l)+'" data-email="'+esc(o.e||'')+'"'+(s?' selected':'')+'>'+esc(o.l)+'</option>';});if(sel&&!seen)html+='<option value="'+esc(sel)+'" selected>'+esc(sel)+'</option>';return html;}
 function tkSelEmail(id){var e=document.getElementById(id);return (e&&e.options&&e.options[e.selectedIndex])?(e.options[e.selectedIndex].getAttribute('data-email')||''):'';}
@@ -2822,7 +2837,7 @@ function tkPintar(){
   var _sem=tkSemanaTrilha()||1;
   var _ring=function(cls,pctv,big,sub,fk){var on=(fk&&TK_FILTER===fk);var tag=fk?'button':'div';
     return '<'+tag+' class="tkd-ring '+cls+(on?' on':'')+'"'+(fk?' onclick="tkFiltro(\''+(on?'todos':fk)+'\')"':'')+' style="--pct:'+pctv+'"><div class="tkd-in"><b>'+big+'</b><span>'+sub+'</span></div></'+tag+'>';};
-  var _tr=(TK_ATRASO>0)?' <span class="tk-stat tk-stat-tr">Trilha: '+TK_ATRASO+' sem. atr\u00e1s</span>':'';
+  var _tr=(TK_ATRASO>0)?' <span class="tk-stat tk-stat-tr">Trilha: '+TK_ATRASO+' entrega(s) atrasada(s)</span>':'';
   var h='<div class="tk-head"><div class="tk-dash">'
     +_ring('tkd-sem',Math.round(_sem/52*100),'Sem '+_sem,'de 52 semanas',null)
     +_ring('tkd-ok',(_tot?Math.round(_conc/_tot*100):0),_conc,'conclu\u00eddas','done')
@@ -2935,7 +2950,7 @@ async function tkWhats(){
   var tot=TK_ALL.length,conc=TK_ALL.filter(function(t){return t.concluida;}).length,atr=TK_ALL.filter(function(t){return !t.concluida&&tkStatus(t).k==='late';}).length,ab=TK_ALL.filter(function(t){return !t.concluida&&tkStatus(t).k!=='late';}).length;
   var nome=(window.CTX&&(CTX.empresa||CTX.nome))||'cliente';
   var linhas=TK_ALL.slice().sort(tkOrdena).map(function(t){var s=tkStatus(t);var mk=t.concluida?'\u2705':(s.k==='late'?'':'');return mk+' '+t.titulo+' \u2014 prazo '+(t.prazo?tkFmtData(t.prazo):'\u2014')+(t.renegociavel?' (renegoci\u00e1vel)':'');}).join('\n');
-  var txt='*Tarefas \u2014 '+nome+'*\n'+'Solicitadas: '+tot+' | Conclu\u00eddas: '+conc+' | Atrasadas: '+atr+' | No prazo: '+ab+'\n'+(TK_ATRASO>0?('Trilha '+TK_ATRASO+' semana(s) atr\u00e1s\n'):'')+'\n'+linhas;
+  var txt='*Tarefas \u2014 '+nome+'*\n'+'Solicitadas: '+tot+' | Conclu\u00eddas: '+conc+' | Atrasadas: '+atr+' | No prazo: '+ab+'\n'+(TK_ATRASO>0?('Trilha: '+TK_ATRASO+' entrega(s) atrasada(s)\n'):'')+'\n'+linhas;
   var fone=await tkFone();
   window.open('https://wa.me/'+(fone||'')+'?text='+encodeURIComponent(txt),'_blank');
 }
@@ -2951,7 +2966,7 @@ function tkFolha(){
   var _dh=new Date().toLocaleDateString('pt-BR');
   var _logoCli=TK_FOTO?'<img src="'+TK_FOTO+'" style="height:15mm;max-width:52mm;object-fit:contain">':'';
   var _cab='<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5pt solid #00BAA3;padding-bottom:3mm;margin-bottom:4mm">'+'<div><div style="font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:21pt;color:#0E3A2F;letter-spacing:-.5px;line-height:1">saffi<span style="color:#00BAA3">.</span></div><div style="font-size:7.6pt;letter-spacing:2.5px;text-transform:uppercase;color:#777;margin-top:1mm">Consultoria</div></div>'+'<div style="text-align:right">'+_logoCli+'<div style="font-weight:700;font-size:12.5pt;margin-top:1mm">'+esc(nome)+'</div></div></div>';
-  box.innerHTML=_cab+'<h1 style="font-size:16pt;margin:0 0 1mm">Ata de Reuni\u00e3o</h1><p style="color:#555;margin:0 0 1mm">'+_dh+(TK_ATRASO>0?(' \u00b7 Trilha '+TK_ATRASO+' sem. atr\u00e1s'):'')+'</p>'+dash+'<h2 style="font-size:12pt">Atividades delegadas ('+tot+')</h2><table style="width:100%;border-collapse:collapse" border="1" cellpadding="5"><thead><tr>'+['#','Tarefa','Respons\u00e1vel','Solicitada','Prazo','Reneg.','Status'].map(function(h){return '<th style="background:#1F3864;color:#fff;text-align:left;padding:2mm 2.4mm;font-size:8.6pt;text-transform:uppercase;letter-spacing:.3px">'+h+'</th>';}).join('')+'</tr></thead>'+rows+'</table>';
+  box.innerHTML=_cab+'<h1 style="font-size:16pt;margin:0 0 1mm">Ata de Reuni\u00e3o</h1><p style="color:#555;margin:0 0 1mm">'+_dh+(TK_ATRASO>0?(' \u00b7 '+TK_ATRASO+' entrega(s) da trilha atrasada(s)'):'')+'</p>'+dash+'<h2 style="font-size:12pt">Atividades delegadas ('+tot+')</h2><table style="width:100%;border-collapse:collapse" border="1" cellpadding="5"><thead><tr>'+['#','Tarefa','Respons\u00e1vel','Solicitada','Prazo','Reneg.','Status'].map(function(h){return '<th style="background:#1F3864;color:#fff;text-align:left;padding:2mm 2.4mm;font-size:8.6pt;text-transform:uppercase;letter-spacing:.3px">'+h+'</th>';}).join('')+'</tr></thead>'+rows+'</table>';
   window.print();
 }
 function renderFerramentas(){
@@ -3003,12 +3018,11 @@ async function campusCarregar(){
     var r2=await SB.rpc('cft_campus_minha',args);var d2=(r2&&r2.data)||{};
     var _slug=(d2.matricula&&d2.matricula.slug)||'cft-anual';
     var r1=await SB.rpc('cft_campus_catalogo',_slug==='cft-anual'?{}:{p_slug:_slug});CAMPUS.cat=(r1&&r1.data)||null;
-    CAMPUS.mat=d2.matricula||null;CAMPUS.prog={};
+    CAMPUS.mat=d2.matricula||null;CAMPUS.prog={};CAMPUS.agenda={};(d2.agenda||[]).forEach(function(a){CAMPUS.agenda[a.encontro]=a;});
     (d2.progresso||[]).forEach(function(p){CAMPUS.prog[p.encontro]={assistiu:p.assistiu,leu:p.leu,fez:p.fez,refletiu:p.refletiu,comprometeu:p.comprometeu,respostas:(p.respostas||[]),compromisso:(p.compromisso||''),leitura_pct:(p.leitura_pct||0)};});
     if(r1&&r1.error)CAMPUS.erro=r1.error.message; if(r2&&r2.error)CAMPUS.erro=r2.error.message;
   }catch(e){CAMPUS.erro=String(e);}
-  CAMPUS.reunioes=[]; try{ if(ctxId()){ var rr=await SB.rpc('cft_reuniao_listar',{p_cliente:ctxId()}); CAMPUS.reunioes=(rr&&rr.data)||[]; } }catch(e){}
-  CAMPUS.capsulas=[]; try{ var rcap=await SB.rpc('cft_capsula_listar'); CAMPUS.capsulas=(rcap&&rcap.data)||[]; }catch(e){}
+  CAMPUS.reunioes=[];CAMPUS.capsulas=[];
   CAMPUS.membros=[]; try{ if(ctxId()){ var rmb=await SB.rpc('cft_membro_listar',{p_cliente:ctxId()}); CAMPUS.membros=(rmb&&rmb.data)||[]; } }catch(e){}
   CAMPUS.saffi=[]; try{ if(ctxId()){ var rsf=await SB.rpc('cft_responsaveis',{p_cliente:ctxId()}); CAMPUS.saffi=(rsf&&rsf.data)||[]; } }catch(e){}
   CAMPUS.ctxKey=''+ctxId();CAMPUS.carregado=true;CAMPUS.carregando=false;
@@ -3025,7 +3039,8 @@ function cmpTab(v){CAMPUS_VIEW=v;CAMPUS.modAberto=null;CAMPUS.encAberto=null;cmp
 function cmpPintar(){
   var host=document.getElementById('v-campus');if(!host)return;
   var dark=cmpDarkOn();
-  var tabs=[['inicio','In\u00edcio'],['trilha','Minha Trilha'],['agenda','Agenda'],['biblioteca','Biblioteca']];if(typeof souDono==='function'&&(souDono()||(typeof souAdmin==='function'&&souAdmin())))tabs.push(['capsulas','C\u00e1psulas']);tabs.push(['certificados','Certificados']);if(CAMPUS_VIEW==='capsulas'&&!(typeof souDono==='function'&&(souDono()||(typeof souAdmin==='function'&&souAdmin()))))CAMPUS_VIEW='inicio';
+  var tabs=[['inicio','Início'],['trilha','Minha Trilha']];if(cmpT())tabs.push(['cronograma','Cronograma']);
+  if(!tabs.some(function(t){return t[0]===CAMPUS_VIEW;}))CAMPUS_VIEW='inicio';
   var h='<div id="campusWrap">';
   h+='<div class="cmp-topo"><div class="cmp-brand"><b>CFT Academy</b></div>'
     +'<button class="cmp-tema" id="cmpTemaBtn" onclick="cmpTema()">'+(dark?'Claro':'Escuro')+'</button></div>';
@@ -3035,10 +3050,7 @@ function cmpPintar(){
   else if(CAMPUS.erro){body='<div class="cmp-breve"><div class="cmp-breve-ic"></div><h3>Ops</h3><p>'+esc(CAMPUS.erro)+'</p></div>';}
   else if(CAMPUS_VIEW==='inicio'){body=cmpInicio();}
   else if(CAMPUS_VIEW==='trilha'){body=(CAMPUS.encAberto!=null)?cmpEncontroPg():(CAMPUS.modAberto!=null?cmpModuloPg():cmpTrilha());}
-  else if(CAMPUS_VIEW==='agenda'){body=cmpAgenda();}
-  else if(CAMPUS_VIEW==='biblioteca'){body=cmpBiblioteca();}
-  else if(CAMPUS_VIEW==='capsulas'){body=cmpCapsulas();}
-  else{body=cmpEmBreve(tabs);}
+  else{body=cmpTGantt();}
   h+='<div id="cmpView">'+body+'</div></div>';
   host.innerHTML=h;
 }
@@ -3214,6 +3226,7 @@ async function cmpCapsulaRemover(id){ if(!confirm('Remover esta c\u00e1psula par
   }catch(e){alert('Falha ao remover.');} }
 function cmpInicio(){
   if(cmpFr())return cmpFrInicio();
+  if(cmpT())return cmpTInicio();
   var at=cmpEncAtual();if(!at)return '<div class="cmp-breve"><p>Programa sem conte\u00fado.</p></div>';
   var mod=at.mod,enc=at.enc,allE=flatEnc(),total=allE.length||52;
   var concl=allE.filter(function(e){return cmpEncCompleto(e.numero);}).length;
@@ -3240,6 +3253,107 @@ function cmpInicio(){
     h+='<button class="cmp-step'+(on?' on':'')+'" onclick="cmpPasso('+enc.numero+',\''+x[0]+'\','+(on?'false':'true')+')"><span class="cmp-chk">'+(on?'\u2713':'')+'</span><span class="cmp-stic">'+x[1]+'</span><span class="cmp-sttx"><b>'+x[2]+'</b><i>'+esc(x[3])+'</i></span></button>';});
   h+='<button class="cmp-btn" onclick="cmpAbrirEncontro('+mod.numero+','+enc.numero+')">Abrir encontro completo \u2192</button></div>';
   return h;
+}
+/* ===== Trilha em 8 fases (cft-8fases): fases abertas, ordem livre, cronograma Gantt ===== */
+function cmpT(){return !!(CAMPUS.cat&&CAMPUS.cat.slug==='cft-8fases');}
+var CMP_ST={prev:'Prevista',exec:'Em execução',late:'Atrasada',ok:'Entregue'};
+function cmpTAg(n){return (CAMPUS.agenda||{})[n]||{};}
+function cmpTData(iso){return iso?new Date(String(iso).slice(0,10)+'T12:00:00'):null;}
+function cmpTFmt(iso){var d=cmpTData(iso);return d?d.toLocaleDateString('pt-BR'):'—';}
+function cmpTHojeISO(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function cmpTSt(n){var a=cmpTAg(n);if(a.entregue)return 'ok';if(a.prevista&&a.prevista<cmpTHojeISO())return 'late';return a.iniciado?'exec':'prev';}
+function cmpTPill(st){return '<span class="tl-pill tl-'+st+'">'+(st==='ok'?'✓ ':'')+CMP_ST[st]+'</span>';}
+function cmpTMods(){var o=(CAMPUS.mat&&CAMPUS.mat.ordem_fases)||[];var pos=function(m){var i=o.indexOf(m.numero);return i<0?100+m.numero:i;};return cmpMods().slice().sort(function(a,b){return pos(a)-pos(b);});}
+function cmpTFase(m){return cmpTMods().map(function(x){return x.numero;}).indexOf(m.numero)+1;}
+function cmpTItens(){var a=[];cmpTMods().forEach(function(m){cmpModEncontros(m).forEach(function(e){a.push({m:m,e:e});});});return a;}
+function cmpTConta(l){var c={prev:0,exec:0,late:0,ok:0};l.forEach(function(e){c[cmpTSt(e.numero)]++;});return c;}
+function cmpTInicio(){
+  var itens=cmpTItens(),c=cmpTConta(itens.map(function(x){return x.e;})),total=itens.length||1,pct=Math.round(c.ok/total*100);
+  var h='<div class="cmp-hero"><div class="cmp-hi">Olá, '+esc(cmpNomeAluno())+'</div><div class="cmp-emp">'+esc(cmpEmpresaAluno())+'</div>'
+    +'<div class="cmp-pos">'+c.ok+' de '+itens.length+' entregas concluídas</div></div>';
+  if(c.late)h+='<div class="cmp-atraso"><div class="cmp-atraso-tx"><b>'+c.late+' entrega'+(c.late>1?'s':'')+' atrasada'+(c.late>1?'s':'')+'.</b> Combine a próxima ação com o seu consultor.</div></div>';
+  h+='<div class="cmp-card cmp-prog"><div class="cmp-ring" style="--pct:'+pct+'"><div class="cmp-ring-in"><b>'+pct+'%</b><span>entregue</span></div></div><div class="cmp-mods-wrap"><div class="cmp-mods-t">Situação das entregas</div><div class="tl-leg">'
+    +['ok','exec','late','prev'].map(function(k){return '<span class="tl-pill tl-'+k+'">'+c[k]+' '+CMP_ST[k]+'</span>';}).join('')+'</div></div></div>';
+  var pend=itens.filter(function(x){return cmpTSt(x.e.numero)!=='ok';});
+  pend.sort(function(a,b){var p={late:0,exec:1,prev:2};return (p[cmpTSt(a.e.numero)]-p[cmpTSt(b.e.numero)])||String(cmpTAg(a.e.numero).prevista||'').localeCompare(String(cmpTAg(b.e.numero).prevista||''));});
+  h+='<div class="cmp-card cmp-missao"><div class="cmp-card-h"><h3>Próximas entregas</h3></div>';
+  if(!pend.length)h+='<div class="cmp-muted">Todas as entregas foram concluídas.</div>';
+  pend.slice(0,5).forEach(function(x){h+='<button class="cmp-step" onclick="cmpAbrirEncontro('+x.m.numero+','+x.e.numero+')"><span class="cmp-sttx"><b>'+esc(x.e.titulo)+'</b><i>'+esc(x.m.titulo)+' · prevista '+cmpTFmt(cmpTAg(x.e.numero).prevista)+'</i></span>'+cmpTPill(cmpTSt(x.e.numero))+'</button>';});
+  h+='<button class="cmp-btn" onclick="cmpTab(\'cronograma\')">Ver cronograma →</button></div>';
+  return h;
+}
+function cmpTTrilha(){
+  var eq=cmpFrPodeMarcar(),mods=cmpTMods();
+  var h=eq?'<div class="cmp-muted" style="margin-bottom:10px">Arraste as fases (ou use as setas) para colocá-las na ordem de prioridade do cliente. As datas previstas são recalculadas.</div>':'';
+  h+='<div class="cmp-trilha">';
+  mods.forEach(function(m,i){var es=cmpModEncontros(m),c=cmpTConta(es),pct=es.length?Math.round(c.ok/es.length*100):0,done=es.length&&c.ok===es.length;
+    h+='<div class="tl-row"'+(eq?' draggable="true" ondragstart="cmpTDrag(event,'+m.numero+')" ondragover="event.preventDefault()" ondrop="cmpTDrop(event,'+m.numero+')"':'')+'>'
+      +(eq?'<div class="tl-mv"><button aria-label="Subir fase" '+(i?'':'disabled')+' onclick="cmpTMover('+m.numero+',-1)">▲</button><button aria-label="Descer fase" '+(i<mods.length-1?'':'disabled')+' onclick="cmpTMover('+m.numero+',1)">▼</button></div>':'')
+      +'<button class="cmp-mod'+(done?' done':'')+'" onclick="cmpAbrirModulo('+m.numero+')">'
+      +'<span class="cmp-mod-n" style="--mc:'+(m.cor||'#00BAA3')+'">'+(done?'✓':(i+1))+'</span>'
+      +'<span class="cmp-mod-b"><span class="cmp-mod-t">Fase '+(i+1)+': '+esc(m.titulo)+(c.late?'<span class="cmp-mod-atraso">'+c.late+' atrasada'+(c.late>1?'s':'')+'</span>':'')+'</span>'
+      +'<span class="cmp-mod-s">'+esc(m.objetivo||'')+'</span>'
+      +'<span class="cmp-mod-bar"><i style="width:'+pct+'%"></i></span><span class="cmp-mod-pct">'+c.ok+'/'+es.length+' entregas concluídas</span></span></button></div>';});
+  return h+'</div>';
+}
+var CMP_DRAG=null;
+function cmpTDrag(ev,n){CMP_DRAG=n;try{ev.dataTransfer.setData('text/plain',String(n));}catch(e){}}
+function cmpTDrop(ev,alvo){ev.preventDefault();if(CMP_DRAG==null||CMP_DRAG===alvo)return;var o=cmpTMods().map(function(m){return m.numero;});var de=o.indexOf(CMP_DRAG),para=o.indexOf(alvo);o.splice(de,1);o.splice(para,0,CMP_DRAG);CMP_DRAG=null;cmpTSalvarOrdem(o);}
+function cmpTMover(n,d){var o=cmpTMods().map(function(m){return m.numero;});var i=o.indexOf(n),j=i+d;if(j<0||j>=o.length)return;o[i]=o[j];o[j]=n;cmpTSalvarOrdem(o);}
+async function cmpTRpc(fn,args){
+  try{var r=await SB.rpc(fn,args);if(r.error||!(r.data&&r.data.ok)){alert((r.data&&r.data.erro)||'Não consegui salvar.');return false;}}catch(e){alert('Falha de conexão.');return false;}
+  await campusCarregar();cmpPintar();return true;
+}
+function cmpTSalvarOrdem(o){return cmpTRpc('cft_trilha_ordem',{p_matricula:CAMPUS.mat.id,p_ordem:o});}
+function cmpTMarcar(n,st){var d=document.getElementById('tlEnt_'+n);return cmpTRpc('cft_trilha_marcar',{p_matricula:CAMPUS.mat.id,p_num:n,p_status:st,p_entregue:(st==='entregue'&&d&&d.value)?d.value:null});}
+function cmpTPrevista(n,v){return cmpTRpc('cft_trilha_prevista',{p_matricula:CAMPUS.mat.id,p_num:n,p_data:v||null});}
+function cmpTModuloPg(){
+  var m=cmpMods().filter(function(x){return x.numero===CAMPUS.modAberto;})[0];if(!m)return cmpTTrilha();
+  var h='<button class="cmp-voltar" onclick="cmpVoltarTrilha()">← Minha Trilha</button>';
+  h+='<div class="cmp-mod-head" style="--mc:'+(m.cor||'#00BAA3')+'"><h2>Fase '+cmpTFase(m)+': '+esc(m.titulo)+'</h2><div class="cmp-mod-meta">'+esc(m.objetivo||'')+'</div></div><div class="cmp-enc-list">';
+  cmpModEncontros(m).forEach(function(e){var a=cmpTAg(e.numero),st=cmpTSt(e.numero);
+    h+='<button class="cmp-enc" onclick="cmpAbrirEncontro('+m.numero+','+e.numero+')"><span class="cmp-enc-b"><b>'+esc(e.titulo)+'</b><i>Prevista '+cmpTFmt(a.prevista)+(a.entregue?' · Entregue '+cmpTFmt(a.entregue):'')+'</i></span>'+cmpTPill(st)+'<span class="cmp-arw">→</span></button>';});
+  return h+'</div>';
+}
+function cmpTEncontroPg(){
+  var m=cmpMods().filter(function(x){return x.numero===CAMPUS.modAberto;})[0];if(!m)return cmpTTrilha();
+  var e=cmpModEncontros(m).filter(function(x){return x.numero===CAMPUS.encAberto;})[0];if(!e)return cmpTModuloPg();
+  var a=cmpTAg(e.numero),st=cmpTSt(e.numero),eq=cmpFrPodeMarcar(),n=e.numero;
+  var h='<button class="cmp-voltar" onclick="cmpAbrirModulo('+m.numero+')">← Fase '+cmpTFase(m)+'</button>';
+  h+='<div class="cmp-enc-head"><div class="cmp-enc-sub">Entrega</div><h2>'+esc(e.titulo)+'</h2><div class="cmp-enc-mod">Fase '+cmpTFase(m)+': '+esc(m.titulo)+'</div></div>';
+  h+='<div class="cmp-card">'+(e.tarefa?'<div style="margin-bottom:10px">'+esc(e.tarefa)+'</div>':'')+cmpTPill(st)
+    +'<div class="tl-datas"><div><span>Data prevista</span>'+(eq?'<input type="date" value="'+esc(a.prevista||'')+'" onchange="cmpTPrevista('+n+',this.value)">':'<b>'+cmpTFmt(a.prevista)+'</b>')+'</div>'
+    +'<div><span>Data entregue</span>'+(eq?'<input type="date" id="tlEnt_'+n+'" value="'+esc(a.entregue||'')+'"'+(a.entregue?' onchange="cmpTMarcar('+n+',\'entregue\')"':'')+'>':'<b>'+cmpTFmt(a.entregue)+'</b>')+'</div></div>';
+  if(eq)h+='<div class="tl-acoes">'+(a.entregue?'<button class="cmp-save-btn" onclick="cmpTMarcar('+n+',\'execucao\')">Reabrir entrega</button>'
+      :(a.iniciado?'<button class="cmp-save-btn" onclick="cmpTMarcar('+n+',\'prevista\')">Voltar para prevista</button>':'<button class="cmp-save-btn" onclick="cmpTMarcar('+n+',\'execucao\')">Iniciar execução</button>')
+      +'<button class="cmp-save-btn" onclick="cmpTMarcar('+n+',\'entregue\')">Marcar como entregue</button>')+'</div>';
+  h+='</div>';
+  h+='<div class="cmp-pcard nochk" style="margin-top:14px"><div class="cmp-pcard-h"><b>Documentos desta entrega</b></div><div class="cmp-pcard-b"><div id="frDocs_'+n+'" class="cmp-muted">Carregando…</div>'
+    +(eq?'<div style="margin-top:12px"><div class="cmp-muted" style="margin-bottom:6px">Anexe relatórios, planilhas, atas e demais documentos.</div><input type="file" id="frUp_'+n+'" multiple style="margin-bottom:8px"><br><button class="cmp-save-btn" id="frUpBtn_'+n+'" onclick="cmpFrDocsEnviar('+n+')">Anexar documentos</button></div>':'')+'</div></div>';
+  setTimeout(function(){cmpFrDocsCarregar(n);},0);
+  return h;
+}
+function cmpTGantt(){
+  var itens=cmpTItens();if(!itens.length||!CAMPUS.mat||!CAMPUS.mat.data_inicio)return '<div class="cmp-breve"><p>Cronograma indisponível.</p></div>';
+  var t0=cmpTData(CAMPUS.mat.data_inicio),hoje=cmpTData(cmpTHojeISO()),fim=new Date(t0.getTime()+364*864e5),ant=t0,barras=[];
+  itens.forEach(function(x){var a=cmpTAg(x.e.numero),st=cmpTSt(x.e.numero),prev=cmpTData(a.prevista)||ant;
+    var ini=cmpTData(a.iniciado)||(ant<prev?ant:new Date(prev.getTime()-7*864e5));
+    var ate=st==='ok'?cmpTData(a.entregue):(st==='late'?hoje:prev);
+    if(ate<ini)ini=new Date(ate.getTime()-3*864e5);
+    ant=prev;barras.push({x:x,a:a,st:st,ini:ini,ate:ate});});
+  var min=t0;barras.forEach(function(b){if(b.ini<min)min=b.ini;if(b.ate>fim)fim=b.ate;});
+  var span=fim-min,pc=function(d){return Math.max(0,Math.min(100,(d-min)/span*100));};
+  var marcas='',ms=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  for(var d=new Date(min.getFullYear(),min.getMonth()+1,1,12);d<fim;d=new Date(d.getFullYear(),d.getMonth()+1,1,12))marcas+='<span style="left:'+pc(d)+'%">'+ms[d.getMonth()]+(d.getMonth()===0?'/'+String(d.getFullYear()).slice(2):'')+'</span>';
+  var hl=(hoje>=min&&hoje<=fim)?'<em class="gt-hoje" style="left:'+pc(hoje)+'%"></em>':'';
+  var h='<div class="cmp-card"><div class="cmp-card-h"><h3>Cronograma</h3></div><div class="tl-leg">'+['prev','exec','late','ok'].map(function(k){return cmpTPill(k);}).join('')+'<span class="cmp-muted">linha vertical = hoje</span></div>'
+    +'<div class="gt-scroll"><div class="gt"><div class="gt-l gt-head"><div class="gt-n">Entrega</div><div class="gt-d">Prevista</div><div class="gt-d">Entregue</div><div class="gt-t">'+marcas+'</div></div>';
+  var atual=null;
+  barras.forEach(function(b){var m=b.x.m,e=b.x.e;
+    if(m.numero!==atual){atual=m.numero;h+='<div class="gt-fase">Fase '+cmpTFase(m)+': '+esc(m.titulo)+'</div>';}
+    h+='<button class="gt-l" onclick="cmpAbrirEncontro('+m.numero+','+e.numero+')" title="'+esc(e.titulo)+' — '+CMP_ST[b.st]+'"><div class="gt-n">'+esc(e.titulo)+'</div><div class="gt-d">'+cmpTFmt(b.a.prevista)+'</div><div class="gt-d">'+cmpTFmt(b.a.entregue)+'</div>'
+      +'<div class="gt-t">'+hl+'<i class="tl-'+b.st+'" style="left:'+pc(b.ini)+'%;width:'+Math.max(0.8,pc(b.ate)-pc(b.ini))+'%"></i></div></button>';});
+  return h+'</div></div></div>';
 }
 /* ===== Trilha de FRANQUIA (projeto de estruturação): entregáveis por etapa ===== */
 function cmpFrMes(sem){return Math.floor((sem-1)/4)+1;}
@@ -3302,7 +3416,7 @@ function cmpFrEncontroPg(){
   setTimeout(function(){cmpFrDocsCarregar(e.numero);},0);
   return h;
 }
-function cmpFrDocPrefixo(n){return ctxId()+'/franquia/'+n;}
+function cmpFrDocPrefixo(n){return ctxId()+(cmpT()?'/trilha/':'/franquia/')+n;}
 async function cmpFrDocsCarregar(n){
   var box=document.getElementById('frDocs_'+n);if(!box)return;
   try{
@@ -3386,6 +3500,7 @@ async function cmpSalvarComp(encNum,silencioso){
 var CMP_LOCK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#64748b" stroke-width="2" style="display:block"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>';
 function cmpTrilha(){
   if(cmpFr())return cmpFrTrilha();
+  if(cmpT())return cmpTTrilha();
   var mods=cmpMods();var h='<div class="cmp-trilha">';
   mods.forEach(function(m,i){var done=cmpModCompleto(m),unlocked=cmpModDesbloqueado(i);var _matr=unlocked&&cmpModEncontros(m).some(function(e){return cmpEncAtrasado(e);});
     var es=cmpModEncontros(m),fe=es.filter(function(e){return cmpEncCompleto(e.numero);}).length;
@@ -3402,6 +3517,7 @@ function cmpAbrirModulo(num){CAMPUS.modAberto=num;CAMPUS.encAberto=null;CAMPUS_V
 function cmpVoltarTrilha(){CAMPUS.modAberto=null;CAMPUS.encAberto=null;cmpPintar();window.scrollTo(0,0);}
 function cmpModuloPg(){
   if(cmpFr())return cmpFrModuloPg();
+  if(cmpT())return cmpTModuloPg();
   var mods=cmpMods();var idx=mods.map(function(m){return m.numero;}).indexOf(CAMPUS.modAberto);var m=mods[idx];
   if(!m)return cmpTrilha();
   var unlocked=cmpModDesbloqueado(idx),es=cmpModEncontros(m);
@@ -3426,6 +3542,7 @@ function toggleNav(){var a=document.getElementById('app');if(!a)return;var o=a.c
 function cmpCapsulaSemana(sem){var L=(CAMPUS.capsulas||[]);sem=Number(sem);for(var i=0;i<L.length;i++){if(Number(L[i].semana)===sem)return L[i];}return null;}
 function cmpEncontroPg(){
   if(cmpFr())return cmpFrEncontroPg();
+  if(cmpT())return cmpTEncontroPg();
   var mods=cmpMods();var m=mods.filter(function(x){return x.numero===CAMPUS.modAberto;})[0];if(!m)return cmpTrilha();
   var e=cmpModEncontros(m).filter(function(x){return x.numero===CAMPUS.encAberto;})[0];if(!e)return cmpModuloPg();
   var total=flatEnc().length||52;
@@ -5059,7 +5176,7 @@ function cliLinha(c){
   var atender = CLI_DONO ? btnAtender(c)
     : (!inativo?'<button class="btn btn-primary" style="padding:6px 13px;font-size:12.5px" onclick="consEntrar(\''+id+'\')">Atender</button>':'');
   var mid = CLI_DONO ? '<div class="cli2-mid">'+(souDono()?selConsultor(c):'<span class="cl-mini">'+esc(c.consultor_email||'—')+'</span>')+'</div>' : '';
-  var atr=(function(){var a=atrasoCliente(c);return a>0?'<span class="cli2-atraso">'+a+' sem. atr\u00e1s</span>':'';})();
+  var atr=(function(){var a=atrasoCliente(c);return a>0?'<span class="cli2-atraso">'+a+' atrasada'+(a>1?'s':'')+'</span>':'';})();
   var acc = c.bloqueado ? '<span class="cli2-acc" style="color:var(--vermelho)">bloqueado</span>'
     : (c.tem_acesso?'<span class="cli2-acc" style="color:#1D6B39">✓ entrou</span>':'<span class="cli2-acc" style="color:var(--laranja)">não entrou</span>');
   var toggle = CLI_DONO ? (inativo?'clReativar(\''+id+'\')':'clInativar(\''+id+'\')') : 'consStatus(\''+id+'\','+(inativo?'true':'false')+')';
@@ -5127,16 +5244,16 @@ function atrasoPorData(iso,feitos){ if(!iso||!ENC_SEMANAS.length)return 0; var h
 var ENC_SEMANAS=[];
 async function campusSemanasCarregar(){ if(ENC_SEMANAS.length)return; try{ var r=await SB.rpc('cft_campus_catalogo'); var cat=(r&&r.data)||null; var a=[]; ((cat&&cat.modulos)||[]).forEach(function(m){(m.encontros||[]).forEach(function(e){a.push(e.semana);});}); a.sort(function(x,y){return x-y;}); ENC_SEMANAS=a; }catch(e){} }
 function cliDataFromISO(iso,semana){try{var base=new Date(String(iso).slice(0,10)+'T12:00:00');var dias=(semana-1)*7+(semana>=8?14:0);var d=new Date(base.getTime());d.setDate(d.getDate()+dias);d.setHours(0,0,0,0);return d;}catch(e){return null;}}
-function atrasoCliente(c){ if(!c||!c.campus_inicio||!ENC_SEMANAS.length)return 0; var hoje=new Date();hoje.setHours(0,0,0,0); var esp=0; ENC_SEMANAS.forEach(function(s){var d=cliDataFromISO(c.campus_inicio,s); var dl=d&&new Date(d.getTime()+6048e5); if(dl&&dl<=hoje)esp++;}); return Math.max(0, esp-(c.campus_concl||0)); }
+function atrasoCliente(c){ return (c&&c.trilha_atraso)||0; }
 /* ===== Fase 30 — logo do cliente na carteira ===== */
 async function cliMergeExtra(list){
   try{ var r=await SB.rpc('cft_carteira_extra');
     if(r&&!r.error&&r.data){ var m={}; r.data.forEach(function(x){m[x.id]=x;});
       (list||[]).forEach(function(c){ var x=m[c.id]; if(x){ if(x.foto)c.foto=x.foto; if(!c.consultor_email&&x.consultor_email)c.consultor_email=x.consultor_email; } }); }
   }catch(e){}
-  try{ await campusSemanasCarregar(); var ra=await SB.rpc('cft_campus_atraso');
+  try{ var ra=await SB.rpc('cft_trilha_atraso');
     if(ra&&!ra.error&&ra.data){ var am={}; ra.data.forEach(function(x){am[x.cliente_id]=x;});
-      (list||[]).forEach(function(c){ var y=am[c.id]; if(y){ c.campus_inicio=y.data_inicio; c.campus_concl=y.concluidos; } }); }
+      (list||[]).forEach(function(c){ var y=am[c.id]; if(y){ c.campus_inicio=y.data_inicio; c.trilha_atraso=y.atrasadas; } }); }
   }catch(e){}
 }
 function cliAvatar(c){
