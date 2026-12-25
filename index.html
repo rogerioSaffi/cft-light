@@ -725,6 +725,18 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
 
 .navburger{display:none;background:transparent;border:0;font-size:24px;line-height:1;color:#1f2937;cursor:pointer;padding:2px 4px;font-family:inherit}.nav-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:110}@media(max-width:860px){.sidebar{display:flex;position:fixed;z-index:120;top:0;left:0;bottom:0;width:250px;padding:26px 18px;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.35)}#app.collapsed .sidebar{width:250px;padding:26px 18px}#app.collapsed .nav-item .lbl,#app.collapsed .logo em,#app.collapsed .lw{display:inline}#app.navopen .sidebar{transform:none}.navburger{display:inline-flex}.main{margin-left:0;padding:20px}.login-brand{display:none}.grid3,.kpis{grid-template-columns:1fr 1fr}.chat-fab b{display:none}}@media(max-width:560px){.cmp-pcard-b{margin-left:0}.cmp-pcard{padding:13px}.cmp-mod{padding:12px 13px}.cmp-chk{width:26px;height:26px}.cmp-enc-head h2{font-size:19px}.cmp-hero{padding:16px}}.cmp-tabs{scrollbar-width:none;-webkit-overflow-scrolling:touch}.cmp-tabs::-webkit-scrollbar{display:none}
 #clCadastro,#consCadastro,#clEquipe{display:none!important}
+
+/* cabeçalho igual ao do CRM: barra branca fina, título à esquerda, conta à direita */
+.main{max-width:none;padding-top:0}
+.main>*:not(.topbar){max-width:1012px}
+.topbar,#app.atendendo .topbar{position:sticky;top:0;z-index:30;height:56px;box-sizing:border-box;align-items:center;background:#fff;border-bottom:1px solid #E3EBE9;border-radius:0;margin:0 -44px 20px;padding:0 28px}
+.topbar h1{font-size:18px;font-weight:700;color:#2C2C2C;line-height:1.2}
+.topbar .avatar{width:34px;height:34px;font-size:13px}
+.topbar #avatarRole{font-size:9px!important}
+#pgSub{color:var(--cinza);font-size:14.5px;margin:0 0 20px}
+#pgSub:empty{display:none}
+@media(max-width:860px){.main{padding-top:0}.topbar,#app.atendendo .topbar{margin:0 -20px 16px;padding:0 14px}.topbar h1{font-size:15px}.topbar #syncBadge{display:none}}
+@media print{.topbar{position:static}}
 </style>
 </head>
 <body>
@@ -838,11 +850,12 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
 
   <main class="main">
     <div class="topbar">
-      <div style="display:flex;align-items:center;gap:10px"><button class="navburger" onclick="toggleNav()" aria-label="Menu">&#9776;</button><div><h1 id="pgTitle">Bem-vindo</h1><div class="sub" id="pgSub">Vamos montar o retrato financeiro do seu negócio.</div></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><button class="navburger" onclick="toggleNav()" aria-label="Menu">&#9776;</button><div><h1 id="pgTitle">Bem-vindo</h1></div></div>
       <div style="display:flex;align-items:center;gap:12px"><div class="sync-badge" id="syncBadge"></div><div class="ctx-chip hidden" id="ctxCliente"><span id="ctxClienteNome"></span></div><div onclick="abrirPerfil()" title="Minha conta" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px"><div class="avatar" id="avatar">R</div><div id="avatarRole" style="font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--teal-deep);line-height:1;text-transform:uppercase"></div></div></div>
     </div>
 
     <div class="ctx-bar hidden" id="ctxBar"></div>
+    <div class="sub" id="pgSub">Vamos montar o retrato financeiro do seu negócio.</div>
 
     <div class="lgpd-bar" id="lgpdBar"><span class="ic"></span><span><b>Quem enxerga estes dados.</b> Seus números ficam salvos na sua conta e são visíveis para você e para o consultor da Saffi responsável pelo seu atendimento — é assim que conseguimos te orientar sobre os seus números de verdade. <b>Se você tem um consultor da Saffi designado</b>, ele pode ver e ajustar seus números junto com você — toda alteração feita por ele fica registrada. <b>Nenhum outro cliente tem acesso.</b> Suas conversas com o assistente são privadas. Para pedir exclusão dos dados, fale com a Saffi.</span></div>
 
