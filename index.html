@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=/access_token|[?&]code=/.test(location.hash+location.search)||Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)});if(t){document.documentElement.classList.add('entrando');setTimeout(function(){document.documentElement.classList.remove('entrando')},8000)}}catch(e){}})();</script>
+<style>html.entrando{background:#F6F8F8}html.entrando body{visibility:hidden}html.entrando::after{content:"";position:fixed;top:50%;left:50%;width:28px;height:28px;margin:-14px;border:3px solid #d8e6e4;border-top-color:#00BAA3;border-radius:50%;animation:entrando .8s linear infinite}@keyframes entrando{to{transform:rotate(360deg)}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saffi Plataforma — Acesso</title>
 <meta name="description" content="Transforme suas planilhas de contas a pagar e receber em DRE, Fluxo de Caixa e plano de ação — padrão IFRS, em minutos.">
@@ -3818,7 +3820,7 @@ function sbOn(){return !!(window.supabase&&SB);}
 function authMsg(id,txt,tipo){var e=document.getElementById(id);if(!e)return;
   if(!txt){e.className='auth-msg';e.innerHTML='';return;}
   e.className='auth-msg show '+(tipo||'erro');e.innerHTML=txt;}
-function authView(v){['signupView','paymentView','loginView','bootView','novaSenhaView'].forEach(function(x){
+function authView(v){if(v!=='bootView')document.documentElement.classList.remove('entrando');['signupView','paymentView','loginView','bootView','novaSenhaView'].forEach(function(x){
   var el=document.getElementById(x);if(el)el.classList.toggle('hidden',x!==v);});}
 function traduzErro(m){m=(m||'').toLowerCase();
   if(/invalid login credentials/.test(m))return 'E-mail ou senha incorretos.';
@@ -4051,6 +4053,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 function abrirApp(nome){
+  document.documentElement.classList.remove('entrando');
   var _nm=((nome||(CLIENTE&&CLIENTE.nome)||'')+'').trim();var _pri=_nm?_nm.split(/\s+/)[0]:'';
   titles.home[0]=_pri?('Bem-vindo, '+_pri+''):'Bem-vindo';
   var _hv=document.getElementById('v-home');if(_hv&&!_hv.classList.contains('hidden'))document.getElementById('pgTitle').textContent=titles.home[0];
