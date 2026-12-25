@@ -3918,6 +3918,15 @@ async function bootSessao(nomeFallback,foneFallback){
   EU=(ctx&&ctx.data)||null;
   var c=(EU&&EU.cliente)||null;
 
+  // equipe sem acesso de consultor (ex.: consultor comercial) não entra na carteira técnica
+  if(!c&&souConsultorPuro()){
+    var eq=await SB.from('equipe').select('acesso_consultor').ilike('email',mail.replace(/[%_\\]/g,'\\$&')).maybeSingle();
+    if(!eq.data||!eq.data.acesso_consultor){
+      localStorage.setItem('saffi_plataforma','crm');
+      location.replace('https://app.saffi.com.br/crm');return;
+    }
+  }
+
   // consultor/admin que nao comprou tambem entra: vai direto para a carteira
   if(!c&&souEquipe()){
     CLIENTE=null;CTX=null;
