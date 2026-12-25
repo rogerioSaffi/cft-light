@@ -832,6 +832,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
     <div id="navAdmin" class="hidden">
       <div class="nav-sec">Saffi</div>
       <div class="nav-item" data-nav="clientes" onclick="go('clientes')" title="Clientes"><span class="ic">◇</span><span class="lbl" id="navClientesLbl">Clientes</span></div>
+      <a class="nav-item hidden" id="navCrm" href="https://crm.saffi.com.br" title="CRM Saffi" style="text-decoration:none"><span class="ic">↗</span><span class="lbl">CRM Saffi</span></a>
     </div>
     <div class="spacer"></div>
   </aside>
@@ -4057,6 +4058,8 @@ function abrirApp(nome){
   if(na)na.classList.toggle('hidden',!souEquipe());
   var ni=document.getElementById('navClientesLbl');
   if(ni)ni.textContent=souAdmin()?'Clientes':'Minha carteira';
+  var nc=document.getElementById('navCrm');
+  if(nc)nc.classList.toggle('hidden',!(souDono()||souAdmin()));
   var _cons=souConsultorPuro();
   document.getElementById('app').classList.toggle('role-consultor',_cons);
   if(_cons)montarNavConsultor();
