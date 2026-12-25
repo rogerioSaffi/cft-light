@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>if(location.hostname==='cft-light.vercel.app')location.replace('https://app.saffi.com.br/cft'+location.search+location.hash);</script>
 <script>(function(){try{var t=/access_token|[?&]code=/.test(location.hash+location.search)||Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)});if(t){document.documentElement.classList.add('entrando');setTimeout(function(){document.documentElement.classList.remove('entrando')},8000)}}catch(e){}})();</script>
 <style>html.entrando{background:#F6F8F8}html.entrando body{visibility:hidden}html.entrando::after{content:"";position:fixed;top:50%;left:50%;width:28px;height:28px;margin:-14px;border:3px solid #d8e6e4;border-top-color:#00BAA3;border-radius:50%;animation:entrando .8s linear infinite}@keyframes entrando{to{transform:rotate(360deg)}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -836,7 +837,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
     <div id="navAdmin" class="hidden">
       <div class="nav-sec">Saffi</div>
       <div class="nav-item" data-nav="clientes" onclick="go('clientes')" title="Clientes"><span class="ic">◇</span><span class="lbl" id="navClientesLbl">Clientes</span></div>
-      <a class="nav-item hidden" id="navCrm" href="https://crm.saffi.com.br" title="CRM Saffi" style="text-decoration:none"><span class="ic">↗</span><span class="lbl">CRM Saffi</span></a>
+      <a class="nav-item hidden" id="navCrm" href="https://app.saffi.com.br/crm" title="CRM Saffi" style="text-decoration:none"><span class="ic">↗</span><span class="lbl">CRM Saffi</span></a>
     </div>
     <div class="spacer"></div>
   </aside>
@@ -1090,7 +1091,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
 
       <div class="doss-step hidden" id="clEquipe">
         <details><summary style="cursor:pointer;font-weight:700">Mentoria e início de trilha dos consultores</summary>
-        <div class="hint" style="margin-top:12px">O cadastro da equipe é feito no <a href="https://crm.saffi.com.br">CRM › Configurações › Pessoas</a>.</div>
+        <div class="hint" style="margin-top:12px">O cadastro da equipe é feito no <a href="https://app.saffi.com.br/crm">CRM › Configurações › Pessoas</a>.</div>
         <div id="eqForm"><div class="hint">Quem pode atender clientes na plataforma. Depois de cadastrar, o consultor precisa entrar no site e clicar em <b>Criar acesso</b> com este mesmo e-mail.</div>
         <div class="fgrid">
           <div class="fld"><label>Nome *</label><input id="eqNome" type="text" placeholder="Andreia Souza"></div>
@@ -3883,7 +3884,7 @@ async function authEsqueci(){
   var r=await SB.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname});
   authMsg('liMsg',r.error?traduzErro(r.error.message):'Enviamos um link para <b>'+mail+'</b>. Abra o e-mail e clique no link — ele traz você de volta aqui para <b>criar a nova senha</b>. O link vale por 1 hora.',r.error?'erro':'ok');
 }
-async function authSair(){if(sbOn())await SB.auth.signOut();CLIENTE=null;location.reload();}
+async function authSair(){if(sbOn())await SB.auth.signOut();CLIENTE=null;if(location.hostname==='app.saffi.com.br'){localStorage.removeItem('saffi_plataforma');location.replace('/');return;}location.reload();}
 function authIrPagamento(){
   if(LIA_CHECKOUT)window.open(LIA_CHECKOUT,'_blank');
   else authMsg('pvMsg','A URL do checkout ainda não foi configurada no sistema (constante <b>LIA_CHECKOUT</b>).');
@@ -4053,6 +4054,8 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 function abrirApp(nome){
+  // endereco sempre fixo em app.saffi.com.br
+  if(location.hostname==='app.saffi.com.br'){localStorage.setItem('saffi_plataforma','cft');history.replaceState(null,'','/');}
   document.documentElement.classList.remove('entrando');
   var _nm=((nome||(CLIENTE&&CLIENTE.nome)||'')+'').trim();var _pri=_nm?_nm.split(/\s+/)[0]:'';
   titles.home[0]=_pri?('Bem-vindo, '+_pri+''):'Bem-vindo';
