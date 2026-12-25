@@ -4792,7 +4792,10 @@ var CONSULTORES=[];
 async function clConsultoresCarregar(){
   try{
     var r=await SB.rpc('cft_equipe_listar');
-    CONSULTORES=(r.data||[]).filter(function(x){return x.ativo;});
+    // só consultor técnico tem carteira (comercial e marketing ficam de fora)
+    var t=await SB.from('equipe').select('email').eq('acesso_consultor',true).eq('ativo',true);
+    var tec=(t.data||[]).map(function(x){return String(x.email||'').toLowerCase();});
+    CONSULTORES=(r.data||[]).filter(function(x){return x.ativo&&tec.indexOf(String(x.email||'').toLowerCase())>-1;});
   }catch(e){CONSULTORES=[];}
   var sel=document.getElementById('clConsultor');
   if(sel&&sel.tagName==='SELECT'){
