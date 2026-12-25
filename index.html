@@ -1435,6 +1435,22 @@ function backToSignup(){document.getElementById('paymentView').classList.add('hi
 const ADMIN_EMAILS=[]; // modo teste desativado na versão pública
 function isAdmin(){var e1=((document.getElementById('suMail')||{}).value||'');var e2=((document.getElementById('liMail')||{}).value||'');var e=(e1||e2).trim().toLowerCase();return ADMIN_EMAILS.indexOf(e)>-1 ;}
 const titles={home:['Bem-vindo','Vamos montar o retrato financeiro do seu negócio.'],wizard:['Novo relatório','Envie seus dados — a gente organiza o resto.'],review:['Classificação','Confira como classificamos seus lançamentos.'],report:['Meu DRE & Fluxo de Caixa','Seu retrato financeiro e o próximo passo.'],diad:['Dia D — dias de caixa','Quanto tempo seu caixa aguenta antes do cheque especial.'],plano:['Plano de Ação','Suas pendências reunidas num lugar só.'],dossie:['Dossiê Bancário','O documento que você leva ao gerente para negociar crédito.'],aposent:['Aposentadoria do Empresário','Transformar o lucro da empresa em independência financeira.'],patrim:['Meu Patrimônio','Tudo o que você já construiu, em um lugar só.'],clientes:['Clientes','Cadastro e acesso dos clientes Saffi.'],evolucao:['Evolução do cliente','Como os números evoluem a cada diagnóstico.'],capacita:['Capacitação','Cursos e vídeos curtos para destravar a técnica e a inteligência emocional do seu negócio.'],tarefas:['Minhas Tarefas','Suas entregas da semana — marque o que concluiu, a gente acompanha.'],campus:['CFT Academy','A trilha da sua empresa: entregas, prazos e documentos.'],ferramentas:['Ferramentas','Suas ferramentas financeiras — DRE, caixa, dossiê, patrimônio e mais.'],console:['Meus Clientes','Escolha um cliente para atender e gerencie a sua carteira.'],capconsultor:['Meu Plano Carreira','Seu desenvolvimento como consultor Saffi — trilha, competências e meta de carteira.']};
+// cadastro gratuito sem telefone (ex.: entrou com Google) informa o WhatsApp antes de usar
+async function pedirWhats(id){
+  var r=await SB.from('cft_clientes').select('whatsapp').eq('id',id).maybeSingle();
+  if(r.error||(r.data&&r.data.whatsapp))return;
+  var d=document.createElement('div');
+  d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:rgba(20,20,20,.75);display:flex;align-items:center;justify-content:center;padding:20px');
+  d.innerHTML='<div style="background:#fff;border-radius:16px;padding:28px;max-width:400px;width:100%"><h3 style="margin:0 0 8px">Qual é o seu WhatsApp?</h3><p class="muted" style="margin:0 0 16px">Precisamos dele para liberar as ferramentas. Um consultor Saffi poderá falar com você por este número.</p><input id="pwIn" type="tel" inputmode="tel" placeholder="(16) 99999-9999" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px"><div id="pwErro" style="color:#c0392b;font-size:13px;min-height:18px;margin:6px 0"></div><button class="btn btn-primary" id="pwOk" style="width:100%">Liberar ferramentas</button></div>';
+  document.body.appendChild(d);
+  document.getElementById('pwOk').onclick=async function(){
+    var v=document.getElementById('pwIn').value.trim(),n=v.replace(/\D/g,''),e=document.getElementById('pwErro');
+    if(n.length<10||n.length>13){e.textContent='Informe o número com DDD.';return;}
+    var x=await SB.rpc('cft_auto_cadastro',{p_nome:'',p_empresa:'',p_cargo:'',p_whats:v});
+    if(x.error){e.textContent='Não consegui salvar. Tente novamente.';return;}
+    d.remove();
+  };
+}
 function soFerramentas(){return !!(CLIENTE&&CLIENTE.origem==='gratuito'&&CLIENTE.plano==='light'&&!CLIENTE.membro&&!souEquipe());}
 function go(v){if(soFerramentas()&&(v==='campus'||v==='tarefas'))v='ferramentas';['home','wizard','review','report','diad','plano','dossie','aposent','patrim','clientes','evolucao','capacita','tarefas','campus','ferramentas','console','capconsultor'].forEach(x=>document.getElementById('v-'+x).classList.add('hidden'));document.getElementById('v-'+v).classList.remove('hidden');var navAtivo=(['wizard','report','evolucao','patrim','aposent','plano','dossie','capacita','diad','review'].indexOf(v)>-1)?'ferramentas':v;document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===navAtivo));if(typeof marcarSubtabs==='function')marcarSubtabs(v);document.getElementById('pgTitle').textContent=titles[v][0];document.getElementById('pgSub').textContent=titles[v][1];window.scrollTo(0,0);if(v==='wizard'&&typeof refreshGates==='function')refreshGates();if(v==='review')buildClsRows();if(v==='report'){renderReport();ensureChat();}if(v==='diad')renderDiaD();if(v==='dossie')renderDossie();if(v==='plano')renderPlano();if(v==='patrim')renderPatrim();if(v==='aposent')renderAposent();if(v==='clientes')renderClientes();if(v==='evolucao')renderEvolucao();if(v==='capacita')renderCapacita();if(v==='tarefas')renderTarefas();if(v==='campus')renderCampus();if(v==='ferramentas')renderFerramentas();if(v==='console')renderConsole();if(v==='capconsultor')renderCapConsultor();}
 function toggleSidebar(){const app=document.getElementById('app');app.classList.toggle('collapsed');document.querySelector('.collapse-btn').textContent=app.classList.contains('collapsed')?'›':'‹';}
@@ -3949,7 +3965,7 @@ async function bootSessao(nomeFallback,foneFallback){
 
   await nuvemCarregar();
   abrirApp((c.membro&&c.membro_nome)||c.nome||nomeFallback||mail);
-  if(soFerramentas()){['campus','tarefas'].forEach(function(n){var e=document.querySelector('.nav-item[data-nav="'+n+'"]');if(e){e.style.display='none';var t=e.previousElementSibling;if(t&&t.classList.contains('nav-sec'))t.style.display='none';}});go('ferramentas');}
+  if(soFerramentas()){['campus','tarefas'].forEach(function(n){var e=document.querySelector('.nav-item[data-nav="'+n+'"]');if(e){e.style.display='none';var t=e.previousElementSibling;if(t&&t.classList.contains('nav-sec'))t.style.display='none';}});go('ferramentas');await pedirWhats(c.id);}
   if(c.membro){try{go('campus');}catch(e){}}
 }
 
