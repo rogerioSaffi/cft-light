@@ -766,17 +766,11 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
       </div>
 
       <div id="paymentView" class="hidden">
-        <span class="tag">Acesso ainda não liberado</span>
-        <h2>Falta liberar seu acesso</h2>
-        <p class="sub">Sua conta foi criada, mas ainda não encontramos uma compra confirmada para <b id="pvMail">seu e-mail</b>.</p>
-        <div style="border:1.5px solid var(--cinza-cl);border-radius:12px;padding:18px;margin-bottom:16px">
-          <div style="display:flex;justify-content:space-between;align-items:center"><b>CFT Light — acesso vitalício</b><b style="font-size:22px;color:var(--teal-deep)">R$ 397</b></div>
-          <div class="muted" style="font-size:12.5px;margin-top:4px">DRE, Fluxo de Caixa, Dia D, Dossiê Bancário e Plano de Ação</div>
-        </div>
-        <button class="btn btn-primary" onclick="authIrPagamento()">Liberar meu acesso →</button>
-        <button class="btn btn-ghost" style="width:100%;margin-top:9px" onclick="authRechecar()">Já paguei — verificar novamente</button>
+        <span class="tag">Acesso inativo</span>
+        <h2>Fale com a Saffi</h2>
+        <p class="sub">O acesso de <b id="pvMail">seu e-mail</b> não está ativo no momento.</p>
         <div class="auth-msg" id="pvMsg"></div>
-        <div class="login-note">Se você acabou de pagar, a liberação leva alguns segundos. Use o botão acima para verificar.</div>
+        <button class="btn btn-primary" onclick="muroConsultor()">Falar pelo WhatsApp</button>
         <p style="text-align:center;margin-top:14px;font-size:14px"><span class="toggle-link" onclick="authSair()">Sair desta conta</span></p>
       </div>
 
@@ -1303,9 +1297,9 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
 <div class="modal-bg" id="muroBg">
   <div class="modal" style="max-width:460px">
     <div class="ic"></div>
-    <h3 id="muroTitle">Você usou sua análise gratuita</h3>
+    <h3 id="muroTitle">Fale com um consultor Saffi</h3>
     <p id="muroText"></p>
-    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="muroComprar()">Liberar a plataforma completa →</button>
+    <button class="btn btn-primary" style="display:none" onclick="muroComprar()">Liberar a plataforma completa →</button>
     <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="muroConsultor()">Falar com um consultor Saffi</button>
     <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="fecharMuro()">Agora não</button>
   </div>
@@ -1441,7 +1435,8 @@ function backToSignup(){document.getElementById('paymentView').classList.add('hi
 const ADMIN_EMAILS=[]; // modo teste desativado na versão pública
 function isAdmin(){var e1=((document.getElementById('suMail')||{}).value||'');var e2=((document.getElementById('liMail')||{}).value||'');var e=(e1||e2).trim().toLowerCase();return ADMIN_EMAILS.indexOf(e)>-1 ;}
 const titles={home:['Bem-vindo','Vamos montar o retrato financeiro do seu negócio.'],wizard:['Novo relatório','Envie seus dados — a gente organiza o resto.'],review:['Classificação','Confira como classificamos seus lançamentos.'],report:['Meu DRE & Fluxo de Caixa','Seu retrato financeiro e o próximo passo.'],diad:['Dia D — dias de caixa','Quanto tempo seu caixa aguenta antes do cheque especial.'],plano:['Plano de Ação','Suas pendências reunidas num lugar só.'],dossie:['Dossiê Bancário','O documento que você leva ao gerente para negociar crédito.'],aposent:['Aposentadoria do Empresário','Transformar o lucro da empresa em independência financeira.'],patrim:['Meu Patrimônio','Tudo o que você já construiu, em um lugar só.'],clientes:['Clientes','Cadastro e acesso dos clientes Saffi.'],evolucao:['Evolução do cliente','Como os números evoluem a cada diagnóstico.'],capacita:['Capacitação','Cursos e vídeos curtos para destravar a técnica e a inteligência emocional do seu negócio.'],tarefas:['Minhas Tarefas','Suas entregas da semana — marque o que concluiu, a gente acompanha.'],campus:['CFT Academy','A trilha da sua empresa: entregas, prazos e documentos.'],ferramentas:['Ferramentas','Suas ferramentas financeiras — DRE, caixa, dossiê, patrimônio e mais.'],console:['Meus Clientes','Escolha um cliente para atender e gerencie a sua carteira.'],capconsultor:['Meu Plano Carreira','Seu desenvolvimento como consultor Saffi — trilha, competências e meta de carteira.']};
-function go(v){['home','wizard','review','report','diad','plano','dossie','aposent','patrim','clientes','evolucao','capacita','tarefas','campus','ferramentas','console','capconsultor'].forEach(x=>document.getElementById('v-'+x).classList.add('hidden'));document.getElementById('v-'+v).classList.remove('hidden');var navAtivo=(['wizard','report','evolucao','patrim','aposent','plano','dossie','capacita','diad','review'].indexOf(v)>-1)?'ferramentas':v;document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===navAtivo));if(typeof marcarSubtabs==='function')marcarSubtabs(v);document.getElementById('pgTitle').textContent=titles[v][0];document.getElementById('pgSub').textContent=titles[v][1];window.scrollTo(0,0);if(v==='wizard'&&typeof refreshGates==='function')refreshGates();if(v==='review')buildClsRows();if(v==='report'){renderReport();ensureChat();}if(v==='diad')renderDiaD();if(v==='dossie')renderDossie();if(v==='plano')renderPlano();if(v==='patrim')renderPatrim();if(v==='aposent')renderAposent();if(v==='clientes')renderClientes();if(v==='evolucao')renderEvolucao();if(v==='capacita')renderCapacita();if(v==='tarefas')renderTarefas();if(v==='campus')renderCampus();if(v==='ferramentas')renderFerramentas();if(v==='console')renderConsole();if(v==='capconsultor')renderCapConsultor();}
+function soFerramentas(){return !!(CLIENTE&&CLIENTE.origem==='gratuito'&&CLIENTE.plano==='light'&&!CLIENTE.membro&&!souEquipe());}
+function go(v){if(soFerramentas()&&(v==='campus'||v==='tarefas'))v='ferramentas';['home','wizard','review','report','diad','plano','dossie','aposent','patrim','clientes','evolucao','capacita','tarefas','campus','ferramentas','console','capconsultor'].forEach(x=>document.getElementById('v-'+x).classList.add('hidden'));document.getElementById('v-'+v).classList.remove('hidden');var navAtivo=(['wizard','report','evolucao','patrim','aposent','plano','dossie','capacita','diad','review'].indexOf(v)>-1)?'ferramentas':v;document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===navAtivo));if(typeof marcarSubtabs==='function')marcarSubtabs(v);document.getElementById('pgTitle').textContent=titles[v][0];document.getElementById('pgSub').textContent=titles[v][1];window.scrollTo(0,0);if(v==='wizard'&&typeof refreshGates==='function')refreshGates();if(v==='review')buildClsRows();if(v==='report'){renderReport();ensureChat();}if(v==='diad')renderDiaD();if(v==='dossie')renderDossie();if(v==='plano')renderPlano();if(v==='patrim')renderPatrim();if(v==='aposent')renderAposent();if(v==='clientes')renderClientes();if(v==='evolucao')renderEvolucao();if(v==='capacita')renderCapacita();if(v==='tarefas')renderTarefas();if(v==='campus')renderCampus();if(v==='ferramentas')renderFerramentas();if(v==='console')renderConsole();if(v==='capconsultor')renderCapConsultor();}
 function toggleSidebar(){const app=document.getElementById('app');app.classList.toggle('collapsed');document.querySelector('.collapse-btn').textContent=app.classList.contains('collapsed')?'›':'‹';}
 
 /* ============ PARSING ============ */
@@ -2307,7 +2302,7 @@ function mostrarMuro(ac){
   if(ac&&ac.motivo==='expirou'){t='Seu per\u00edodo de teste terminou';x='Seu acesso gratuito chegou ao fim. ';}
   else if(ac&&ac.motivo==='bloqueado'){t='Acesso pausado';x='Seu acesso est\u00e1 pausado no momento. ';}
   else{x='No plano gratuito voc\u00ea monta <b>um</b> diagn\u00f3stico completo \u2014 e pode rev\u00ea-lo e baix\u00e1-lo sempre. ';}
-  x+='Para montar <b>novos</b> diagn\u00f3sticos, acompanhar a evolu\u00e7\u00e3o do seu caixa e contar com os consultores, libere a plataforma completa \u2014 ou fale com a gente.';
+  x+='Fale com um consultor Saffi para continuar.';
   document.getElementById('muroTitle').textContent=t;
   document.getElementById('muroText').innerHTML=x;
   document.getElementById('muroBg').classList.add('show');
@@ -3821,7 +3816,10 @@ function sbOn(){return !!(window.supabase&&SB);}
 function authMsg(id,txt,tipo){var e=document.getElementById(id);if(!e)return;
   if(!txt){e.className='auth-msg';e.innerHTML='';return;}
   e.className='auth-msg show '+(tipo||'erro');e.innerHTML=txt;}
-function authView(v){if(v!=='bootView')document.documentElement.classList.remove('entrando');['signupView','paymentView','loginView','bootView','novaSenhaView'].forEach(function(x){
+function authView(v){
+  // a porta de entrada é uma só: app.saffi.com.br
+  if((v==='signupView'||v==='loginView')&&location.hostname==='app.saffi.com.br'){location.replace('/'+location.search);return;}
+  if(v!=='bootView')document.documentElement.classList.remove('entrando');['signupView','paymentView','loginView','bootView','novaSenhaView'].forEach(function(x){
   var el=document.getElementById(x);if(el)el.classList.toggle('hidden',x!==v);});}
 function traduzErro(m){m=(m||'').toLowerCase();
   if(/invalid login credentials/.test(m))return 'E-mail ou senha incorretos.';
@@ -3951,6 +3949,7 @@ async function bootSessao(nomeFallback,foneFallback){
 
   await nuvemCarregar();
   abrirApp((c.membro&&c.membro_nome)||c.nome||nomeFallback||mail);
+  if(soFerramentas()){['campus','tarefas'].forEach(function(n){var e=document.querySelector('.nav-item[data-nav="'+n+'"]');if(e){e.style.display='none';var t=e.previousElementSibling;if(t&&t.classList.contains('nav-sec'))t.style.display='none';}});go('ferramentas');}
   if(c.membro){try{go('campus');}catch(e){}}
 }
 
