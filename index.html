@@ -1087,8 +1087,8 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
       </div>
 
       <div class="doss-step hidden" id="clEquipe">
-        <h3><span class="n">◈</span> Consultores</h3>
-        <div class="hint">Cadastro, acesso e situação da equipe ficam no <a href="https://crm.saffi.com.br">CRM › Pessoas</a>.</div>
+        <details><summary style="cursor:pointer;font-weight:700">Mentoria e início de trilha dos consultores</summary>
+        <div class="hint" style="margin-top:12px">O cadastro da equipe é feito no <a href="https://crm.saffi.com.br">CRM › Configurações › Pessoas</a>.</div>
         <div id="eqForm"><div class="hint">Quem pode atender clientes na plataforma. Depois de cadastrar, o consultor precisa entrar no site e clicar em <b>Criar acesso</b> com este mesmo e-mail.</div>
         <div class="fgrid">
           <div class="fld"><label>Nome *</label><input id="eqNome" type="text" placeholder="Andreia Souza"></div>
@@ -1106,6 +1106,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
         </div>
         <div class="hint" id="eqResumo" style="margin-top:18px">Carregando…</div>
         <div style="overflow-x:auto"><table class="cl-tab" id="eqTab"></table></div>
+        </details>
       </div>
 
       <div class="doss-step hidden" id="clCadastro">
@@ -4750,13 +4751,11 @@ async function clEquipeListar(){
     var TRILHA_MAP={};try{var _rt=await SB.rpc('cft_consultor_trilha_listar');((_rt&&_rt.data)||[]).forEach(function(x){TRILHA_MAP[String(x.consultor_email||'').toLowerCase()]=x;});if(typeof campusSemanasCarregar==='function')await campusSemanasCarregar();}catch(_e){}
     var ativos=L.filter(function(x){return x.ativo;}).length;
     res.innerHTML='<b>'+ativos+'</b> consultor(es) ativo(s) de <b>'+L.length+'</b> cadastrado(s).';
-    var h='<tr><th>Consultor</th><th>Perfil</th><th>Carteira</th><th>Status</th><th></th></tr>';
-    L.forEach(function(c){
+    var h='<tr><th>Consultor</th><th>Carteira</th><th></th></tr>';
+    L.filter(function(x){return x.ativo;}).forEach(function(c){
       var e=String(c.email||'').replace(/'/g,"\\'"),nm=String(c.nome||c.email||'').replace(/'/g,"\\'");
       h+='<tr><td><b>'+esc(c.nome||'—')+'</b><div class="cl-mini">'+esc(c.email)+'</div></td>'+
-         '<td><span class="tagp '+(c.role==='Admin'?'cft':'light')+'">'+(c.role==='Admin'?'Admin':'Consultor')+'</span></td>'+
          '<td class="cl-mini">'+c.clientes+' cliente(s)'+(function(){var tm=TRILHA_MAP[String(c.email||'').toLowerCase()];var a=(tm&&tm.data_inicio&&typeof atrasoPorData==='function')?atrasoPorData(tm.data_inicio,tm.estudados):0;return a>0?' <span class="cli2-atraso">'+a+' sem. atr\u00e1s</span>':'';})()+'</td>'+
-         '<td>'+(c.ativo?'<span class="cl-mini" style="color:#1D6B39">ativo</span>':'<span class="cl-mini" style="color:var(--laranja)">inativo</span>')+'</td>'+
          '<td style="white-space:nowrap">'
             +'<button class="btn btn-ghost" style="padding:6px 10px;font-size:12px;color:var(--teal-deep)" onclick="mentAbrir(\''+e+'\',\''+nm+'\')">Mentoria</button> <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" onclick="eqInicio(\''+e+'\')">Início da trilha</button>'
             +'</td></tr>';
