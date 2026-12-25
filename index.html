@@ -721,6 +721,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
 }
 
 .navburger{display:none;background:transparent;border:0;font-size:24px;line-height:1;color:#1f2937;cursor:pointer;padding:2px 4px;font-family:inherit}.nav-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:110}@media(max-width:860px){.sidebar{display:flex;position:fixed;z-index:120;top:0;left:0;bottom:0;width:250px;padding:26px 18px;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.35)}#app.collapsed .sidebar{width:250px;padding:26px 18px}#app.collapsed .nav-item .lbl,#app.collapsed .logo em,#app.collapsed .lw{display:inline}#app.navopen .sidebar{transform:none}.navburger{display:inline-flex}.main{margin-left:0;padding:20px}.login-brand{display:none}.grid3,.kpis{grid-template-columns:1fr 1fr}.chat-fab b{display:none}}@media(max-width:560px){.cmp-pcard-b{margin-left:0}.cmp-pcard{padding:13px}.cmp-mod{padding:12px 13px}.cmp-chk{width:26px;height:26px}.cmp-enc-head h2{font-size:19px}.cmp-hero{padding:16px}}.cmp-tabs{scrollbar-width:none;-webkit-overflow-scrolling:touch}.cmp-tabs::-webkit-scrollbar{display:none}
+#clCadastro,#consCadastro,#eqForm{display:none!important}
 </style>
 </head>
 <body>
@@ -1082,12 +1083,13 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
     <section id="v-clientes" class="hidden">
       <div class="gate-block hidden" id="clAviso" style="margin-bottom:18px">
         <h3>Sua carteira</h3>
-        <p>Aqui ficam os clientes atribuídos a você. O cadastro de novos clientes e da equipe é feito pelo Rogério.</p>
+        <p>Aqui ficam os clientes atribuídos a você. Clientes novos entram pelo CRM; a equipe é cadastrada no CRM › Pessoas.</p>
       </div>
 
       <div class="doss-step hidden" id="clEquipe">
         <h3><span class="n">◈</span> Consultores</h3>
-        <div class="hint">Quem pode atender clientes na plataforma. Depois de cadastrar, o consultor precisa entrar no site e clicar em <b>Criar acesso</b> com este mesmo e-mail.</div>
+        <div class="hint">Cadastro, acesso e situação da equipe ficam no <a href="https://crm.saffi.com.br">CRM › Pessoas</a>.</div>
+        <div id="eqForm"><div class="hint">Quem pode atender clientes na plataforma. Depois de cadastrar, o consultor precisa entrar no site e clicar em <b>Criar acesso</b> com este mesmo e-mail.</div>
         <div class="fgrid">
           <div class="fld"><label>Nome *</label><input id="eqNome" type="text" placeholder="Andreia Souza"></div>
           <div class="fld"><label>E-mail *</label><input id="eqEmail" type="email" placeholder="andreia@safficonsultoria.com"></div>
@@ -1101,6 +1103,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
         <div class="fld" style="margin-top:12px;max-width:360px"><label>Data de início da trilha <span style="font-weight:400;color:#8a8a8a;font-size:12px">(opcional — define o cronograma de estudo do estagiário)</span></label><input id="eqDataInicio" type="date"></div>
         <button class="btn btn-primary" style="margin-top:15px" onclick="eqSalvar()">Salvar consultor</button>
         <div class="auth-msg" id="eqMsg"></div>
+        </div>
         <div class="hint" id="eqResumo" style="margin-top:18px">Carregando…</div>
         <div style="overflow-x:auto"><table class="cl-tab" id="eqTab"></table></div>
       </div>
@@ -4590,7 +4593,7 @@ function clCard(c){
       +'<div class="cli-fld"><span class="lb">Cadastro</span><span class="cl-mini">'+clData(c.criado_em)+'</span></div>'
       +'<div class="cli-fld" style="flex:1 1 230px"><span class="lb">Uso / Liberação</span>'+acessoCell(c)+'</div>'
     +'</div>'
-    +'<div class="cli-card-row cli-acts">'+btnAtender(c)+' <button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px" onclick="clEditAbrir(\''+c.id+'\')">Editar</button>'+' <button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px" onclick="clReenviar(\''+c.id+'\')">Reenviar acesso</button>'+' '+acao+'</div>'
+    +'<div class="cli-card-row cli-acts">'+btnAtender(c)+' <button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px" onclick="clEditAbrir(\''+c.id+'\')">Editar</button>'+' <button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px" onclick="clReenviar(\''+c.id+'\')">Reenviar acesso</button>'+'</div>'
   +'</div>';
 }
 var MEMB_CLI=null;
@@ -4754,15 +4757,18 @@ async function clEquipeListar(){
          '<td><span class="tagp '+(c.role==='Admin'?'cft':'light')+'">'+(c.role==='Admin'?'Admin':'Consultor')+'</span></td>'+
          '<td class="cl-mini">'+c.clientes+' cliente(s)'+(function(){var tm=TRILHA_MAP[String(c.email||'').toLowerCase()];var a=(tm&&tm.data_inicio&&typeof atrasoPorData==='function')?atrasoPorData(tm.data_inicio,tm.estudados):0;return a>0?' <span class="cli2-atraso">'+a+' sem. atr\u00e1s</span>':'';})()+'</td>'+
          '<td>'+(c.ativo?'<span class="cl-mini" style="color:#1D6B39">ativo</span>':'<span class="cl-mini" style="color:var(--laranja)">inativo</span>')+'</td>'+
-         '<td style="white-space:nowrap">'+(c.ativo
-            ? '<button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" onclick="eqStatus(\''+e+'\',false)">Desativar</button>'
-            : '<button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" onclick="eqStatus(\''+e+'\',true)">Reativar</button>')
-            +' <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px;color:var(--teal-deep)" onclick="mentAbrir(\''+e+'\',\''+nm+'\')">Mentoria</button>'+' <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" onclick="eqConvite(\''+e+'\')">Reenviar acesso</button>'
-            +' <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px;color:var(--vermelho)" onclick="eqExcluir(\''+e+'\')">Excluir</button>'
+         '<td style="white-space:nowrap">'
+            +'<button class="btn btn-ghost" style="padding:6px 10px;font-size:12px;color:var(--teal-deep)" onclick="mentAbrir(\''+e+'\',\''+nm+'\')">Mentoria</button> <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px" onclick="eqInicio(\''+e+'\')">Início da trilha</button>'
             +'</td></tr>';
     });
     tab.innerHTML=h;
   }catch(e){res.textContent='Falha de conexão.';}
+}
+async function eqInicio(email){
+  var d=prompt('Data de início da trilha deste consultor (dd/mm/aaaa):'); if(!d)return;
+  var m=d.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if(!m){alert('Use o formato dd/mm/aaaa.');return;}
+  var r=await SB.rpc('cft_consultor_trilha_salvar',{p_email:email,p_data_inicio:m[3]+'-'+m[2]+'-'+m[1]});
+  if(r.error){alert('Não consegui salvar.');return;} clEquipeListar();
 }
 async function eqConvite(email){
   if(!email)return;
@@ -4899,7 +4905,7 @@ async function renderConsole(){
   var ativos=L.filter(function(c){return String(c.status||'')!=='revogado';});
   var h='<div class="cons-wrap">';
   h+='<div class="cons-card"><div class="cons-h">&#9671; Meus clientes</div>'
-    +'<div class="cons-sub">Você pode <b>cadastrar</b>, <b>editar</b> e <b>ativar/inativar</b> os clientes da sua carteira. Não é possível excluir nem exportar a base.</div>'
+    +'<div class="cons-sub">Aqui você atende os clientes da sua carteira. Clientes novos entram pelo CRM.'
     +'<div id="consCadastro" class="hidden"><div class="cons-enter" style="flex-direction:column;align-items:stretch;gap:9px;max-width:660px">'
       +'<div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">'
         +'<input id="csNome" placeholder="Nome do cliente" style="flex:1 1 180px;border:1px solid var(--cinza-cl);border-radius:10px;padding:11px;font-family:inherit">'
@@ -4930,7 +4936,7 @@ function consCard(c){
     +'<div class="cons-acts">'+btnEnt
       +' <button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px" onclick="clEditAbrir(\''+c.id+'\')">Editar</button>'
       +' <button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px" onclick="clReenviar(\''+c.id+'\')">Reenviar acesso</button>'
-      +' '+btnSt+'</div></div>';
+      +'</div></div>';
 }
 function consEntrar(id){
   if(!id){var s=document.getElementById('consSel');id=s?s.value:'';}
@@ -5165,7 +5171,7 @@ function cliContagens(){ var base=(CLI_LIST||[]).filter(cliMatchCons); var g={to
 function cliHeadHTML(){
   return '<div class="cli2-head">'
     +'<input class="cli2-search" placeholder="Buscar por nome, empresa ou e-mail…" value="'+esc(CLI_TERMO)+'" oninput="cliBuscar(this.value)">'
-    +'<button class="btn btn-primary" onclick="cliNovo()">+ Novo cliente</button></div>'; }
+    +'</div>'; }
 function cliBodyHTML(){
   var topo = CLI_DONO ? cliPainelOcupacao() : cliMetaBanner();
   var ct=cliContagens();
@@ -5190,7 +5196,6 @@ function cliLinha(c){
     +'<button onclick="cliFecharPops();clEditAbrir(\''+id+'\')">Editar dados</button>'
     +'<button onclick="cliFecharPops();clReenviar(\''+id+'\')">Reenviar acesso</button>'
     +'<button onclick="cliFecharPops();membAbrir(\''+id+'\')">Colaboradores</button>'
-    +'<button class="'+(inativo?'':'danger')+'" onclick="cliFecharPops();'+toggle+'">'+(inativo?'Reativar cliente':'Inativar cliente')+'</button>';
   if(CLI_DONO){
     m+='<div class="sep"></div><div class="lbl">Liberação de acesso</div>'
       +'<button onclick="cliFecharPops();clAcesso(\''+id+'\',\'ilimitado\')">Liberar ∞ (pago)</button>'
