@@ -856,6 +856,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
 
     <div class="ctx-bar hidden" id="ctxBar"></div>
     <div class="sub" id="pgSub">Vamos montar o retrato financeiro do seu negócio.</div>
+    <button class="btn btn-ghost hidden" id="btnVoltarFer" onclick="go('ferramentas')" style="margin:-6px 0 18px">← Voltar às ferramentas</button>
 
     <div class="lgpd-bar" id="lgpdBar"><span class="ic"></span><span><b>Quem enxerga estes dados.</b> Seus números ficam salvos na sua conta e são visíveis para você e para o consultor da Saffi responsável pelo seu atendimento — é assim que conseguimos te orientar sobre os seus números de verdade. <b>Se você tem um consultor da Saffi designado</b>, ele pode ver e ajustar seus números junto com você — toda alteração feita por ele fica registrada. <b>Nenhum outro cliente tem acesso.</b> Suas conversas com o assistente são privadas. Para pedir exclusão dos dados, fale com a Saffi.</span></div>
 
@@ -1464,8 +1465,23 @@ async function pedirWhats(id){
     d.remove();
   };
 }
+/* vitrine do cadastro gratuito: mostra o que existe no programa, sem liberar o conteúdo */
+function vitrineCta(t){return '<div class="card" style="text-align:center;margin-top:16px"><h3 style="margin:0 0 6px">'+t+'</h3><p class="muted" style="margin:0 0 14px">Converse com um consultor Saffi e conheça o programa completo.</p><button class="btn btn-primary" onclick="muroConsultor()">Falar com um consultor →</button></div>';}
+function vitrineAcademy(){
+  var mods=(CAMPUS.cat&&CAMPUS.cat.modulos)||[];
+  return '<div style="max-width:940px"><p class="muted" style="margin:0 0 16px">A trilha do programa Saffi, fase por fase. O conteúdo é liberado para quem está no programa.</p>'
+    +mods.map(function(m){var es=m.encontros||[];return '<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:12px"><h3 style="margin:0">'+esc('Fase '+m.numero+' · '+(m.titulo||''))+'</h3><span aria-label="Bloqueado">🔒</span></div>'
+      +(m.objetivo?'<p class="muted" style="margin:6px 0 0">'+esc(m.objetivo)+'</p>':'')
+      +(es.length?'<ul style="margin:10px 0 0;padding-left:18px;color:var(--cinza);font-size:13.5px;line-height:1.8">'+es.map(function(e){return '<li>'+esc(e.titulo||'')+'</li>';}).join('')+'</ul>':'')+'</div>';}).join('')
+    +vitrineCta('Quer percorrer essa trilha na sua empresa?')+'</div>';
+}
+function vitrineTarefas(){
+  return '<div style="max-width:940px"><p class="muted" style="margin:0 0 16px">No programa, cada reunião vira uma lista de tarefas com responsável, prazo e acompanhamento do consultor. Veja um exemplo:</p>'
+    +[['Organizar as contas a pagar e a receber','Financeiro · prazo de 7 dias'],['Separar as contas da empresa das contas pessoais','Sócio · prazo de 14 dias'],['Definir a meta de caixa mínimo','Sócio e consultor · prazo de 21 dias']].map(function(t){return '<div class="card" style="margin-bottom:10px;display:flex;gap:12px;align-items:center;opacity:.75"><span aria-hidden="true">🔒</span><div><b>'+t[0]+'</b><div class="muted" style="font-size:12.5px">Exemplo · '+t[1]+'</div></div></div>';}).join('')
+    +vitrineCta('Quer um plano de tarefas para a sua empresa?')+'</div>';
+}
 function soFerramentas(){return !!(CLIENTE&&CLIENTE.origem==='gratuito'&&CLIENTE.plano==='light'&&!CLIENTE.membro&&!souEquipe());}
-function go(v){if(soFerramentas()&&(v==='campus'||v==='tarefas'))v='ferramentas';['home','wizard','review','report','diad','plano','dossie','aposent','patrim','clientes','evolucao','capacita','tarefas','campus','ferramentas','console','capconsultor'].forEach(x=>document.getElementById('v-'+x).classList.add('hidden'));document.getElementById('v-'+v).classList.remove('hidden');var navAtivo=(['wizard','report','evolucao','patrim','aposent','plano','dossie','capacita','diad','review'].indexOf(v)>-1)?'ferramentas':v;document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===navAtivo));if(typeof marcarSubtabs==='function')marcarSubtabs(v);document.getElementById('pgTitle').textContent=titles[v][0];document.getElementById('pgSub').textContent=titles[v][1];window.scrollTo(0,0);if(v==='wizard'&&typeof refreshGates==='function')refreshGates();if(v==='review')buildClsRows();if(v==='report'){renderReport();ensureChat();}if(v==='diad')renderDiaD();if(v==='dossie')renderDossie();if(v==='plano')renderPlano();if(v==='patrim')renderPatrim();if(v==='aposent')renderAposent();if(v==='clientes')renderClientes();if(v==='evolucao')renderEvolucao();if(v==='capacita')renderCapacita();if(v==='tarefas')renderTarefas();if(v==='campus')renderCampus();if(v==='ferramentas')renderFerramentas();if(v==='console')renderConsole();if(v==='capconsultor')renderCapConsultor();}
+function go(v){['home','wizard','review','report','diad','plano','dossie','aposent','patrim','clientes','evolucao','capacita','tarefas','campus','ferramentas','console','capconsultor'].forEach(x=>document.getElementById('v-'+x).classList.add('hidden'));document.getElementById('v-'+v).classList.remove('hidden');var navAtivo=(['wizard','report','evolucao','patrim','aposent','plano','dossie','capacita','diad','review'].indexOf(v)>-1)?'ferramentas':v;document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===navAtivo));if(typeof marcarSubtabs==='function')marcarSubtabs(v);document.getElementById('btnVoltarFer').classList.toggle('hidden',!(navAtivo==='ferramentas'&&v!=='ferramentas'));document.getElementById('pgTitle').textContent=titles[v][0];document.getElementById('pgSub').textContent=titles[v][1];window.scrollTo(0,0);if(v==='wizard'&&typeof refreshGates==='function')refreshGates();if(v==='review')buildClsRows();if(v==='report'){renderReport();ensureChat();}if(v==='diad')renderDiaD();if(v==='dossie')renderDossie();if(v==='plano')renderPlano();if(v==='patrim')renderPatrim();if(v==='aposent')renderAposent();if(v==='clientes')renderClientes();if(v==='evolucao')renderEvolucao();if(v==='capacita')renderCapacita();if(v==='tarefas')renderTarefas();if(v==='campus')renderCampus();if(v==='ferramentas')renderFerramentas();if(v==='console')renderConsole();if(v==='capconsultor')renderCapConsultor();}
 function toggleSidebar(){const app=document.getElementById('app');app.classList.toggle('collapsed');document.querySelector('.collapse-btn').textContent=app.classList.contains('collapsed')?'›':'‹';}
 
 /* ============ PARSING ============ */
@@ -2816,6 +2832,7 @@ function tkStatus(t){ if(t.concluida)return {k:'done',txt:'Conclu\u00edda'}; if(
 function tkOrdena(a,b){if(a.concluida!==b.concluida)return a.concluida?1:-1;var p={alta:0,media:1,baixa:2};return (p[a.prioridade]||1)-(p[b.prioridade]||1);}
 async function renderTarefas(){
   var host=document.getElementById('v-tarefas');if(!host)return;
+  if(soFerramentas()){host.innerHTML=vitrineTarefas();return;}
   if(!sbOn()||!ctxId()){ if(sbOn()&&souEquipe()){await tkMinhasAgg(host);return;} host.innerHTML='<div class="gate-block"><h3>Minhas Tarefas</h3><p>Entre na sua conta para ver suas tarefas da semana.</p></div>';return;}
   var r;try{r=await SB.from('cft_tarefas').select('*').eq('cliente_id',ctxId()).order('prazo').order('ordem');}catch(e){r={error:e};}
   if(r&&r.error){host.innerHTML='<div class="gate-block"><h3>Tarefas indisponíveis</h3><p>Confira se a Fase 14 do banco foi aplicada.</p></div>';return;}
@@ -3079,6 +3096,7 @@ function cmpPintar(){
     +'<button class="cmp-tema" id="cmpTemaBtn" onclick="cmpTema()">'+(dark?'Claro':'Escuro')+'</button></div>';
   h+='<div class="cmp-tabs">'+tabs.map(function(t){return '<button class="cmp-tab'+(CAMPUS_VIEW===t[0]?' on':'')+'" onclick="cmpTab(\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>';
   var body;
+  if(!CAMPUS.mat&&soFerramentas()){host.innerHTML=vitrineAcademy();return;}
   if(!sbOn()||!CAMPUS.mat){body=cmpSemMatricula();}
   else if(CAMPUS.erro){body='<div class="cmp-breve"><div class="cmp-breve-ic"></div><h3>Ops</h3><p>'+esc(CAMPUS.erro)+'</p></div>';}
   else if(CAMPUS_VIEW==='inicio'){body=cmpInicio();}
@@ -3987,7 +4005,7 @@ async function bootSessao(nomeFallback,foneFallback){
 
   await nuvemCarregar();
   abrirApp((c.membro&&c.membro_nome)||c.nome||nomeFallback||mail);
-  if(soFerramentas()){['campus','tarefas'].forEach(function(n){var e=document.querySelector('.nav-item[data-nav="'+n+'"]');if(e){e.style.display='none';var t=e.previousElementSibling;if(t&&t.classList.contains('nav-sec'))t.style.display='none';}});go('ferramentas');await pedirWhats(c.id);}
+  if(soFerramentas()){go('ferramentas');await pedirWhats(c.id);}
   if(c.membro){try{go('campus');}catch(e){}}
 }
 
