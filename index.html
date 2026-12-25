@@ -829,6 +829,7 @@ tr.diad-row td{background:#FDECEA;font-weight:700}
     <div class="nav-sec">Ferramentas</div>
     <div class="nav-item" data-nav="ferramentas" onclick="go('ferramentas')" title="Ferramentas"><span class="ic"></span><span class="lbl">Ferramentas</span></div>
 
+    <div class="nav-item hidden" id="navMinhaEquipe" onclick="if(CLIENTE&&CLIENTE.id)membAbrir(CLIENTE.id)" title="Minha equipe"><span class="ic">◎</span><span class="lbl">Minha equipe</span></div>
     <div id="navAdmin" class="hidden">
       <div class="nav-sec">Saffi</div>
       <div class="nav-item" data-nav="clientes" onclick="go('clientes')" title="Clientes"><span class="ic">◇</span><span class="lbl" id="navClientesLbl">Clientes</span></div>
@@ -2790,7 +2791,7 @@ async function renderTarefas(){
   TK_ALL=(r&&r.data)||[];
   try{ var _ra=await SB.rpc('cft_trilha_atraso'); var _row=((_ra&&_ra.data)||[]).filter(function(x){return x.cliente_id===ctxId();})[0]; TK_ATRASO=(_row&&_row.atrasadas)||0; TK_INICIO=(_row&&_row.data_inicio)||null; }catch(e){TK_ATRASO=0;TK_INICIO=null;}
   TK_FOTO='';try{var _ce=await SB.rpc('cft_carteira_extra');var _cr=((_ce&&_ce.data)||[]).filter(function(x){return x.cliente_id===ctxId()||x.id===ctxId();})[0];TK_FOTO=(_cr&&_cr.foto)||((window.CLIENTE&&CLIENTE.id===ctxId()&&CLIENTE.foto)||'');}catch(_e){TK_FOTO=(window.CLIENTE&&CLIENTE.foto)||'';}
-  TK_MEMBROS=[];try{var _rm=await SB.rpc('cft_membro_listar',{p_cliente:ctxId()});TK_MEMBROS=(_rm&&_rm.data)||[];}catch(_e){TK_MEMBROS=[];}
+  TK_MEMBROS=[];try{var _rm=await SB.rpc('cft_membro_listar',{p_cliente:ctxId()});TK_MEMBROS=((_rm&&_rm.data)||[]).filter(function(m){return m.ativo!==false;});}catch(_e){TK_MEMBROS=[];}
   TK_SAFFI=[];try{var _rs=await SB.rpc('cft_responsaveis',{p_cliente:ctxId()});TK_SAFFI=(_rs&&_rs.data)||[];}catch(_e){TK_SAFFI=[];}
   tkPintar();
 }
@@ -3024,7 +3025,7 @@ async function campusCarregar(){
     if(r1&&r1.error)CAMPUS.erro=r1.error.message; if(r2&&r2.error)CAMPUS.erro=r2.error.message;
   }catch(e){CAMPUS.erro=String(e);}
   CAMPUS.reunioes=[];CAMPUS.capsulas=[];
-  CAMPUS.membros=[]; try{ if(ctxId()){ var rmb=await SB.rpc('cft_membro_listar',{p_cliente:ctxId()}); CAMPUS.membros=(rmb&&rmb.data)||[]; } }catch(e){}
+  CAMPUS.membros=[]; try{ if(ctxId()){ var rmb=await SB.rpc('cft_membro_listar',{p_cliente:ctxId()}); CAMPUS.membros=((rmb&&rmb.data)||[]).filter(function(m){return m.ativo!==false;}); } }catch(e){}
   CAMPUS.saffi=[]; try{ if(ctxId()){ var rsf=await SB.rpc('cft_responsaveis',{p_cliente:ctxId()}); CAMPUS.saffi=(rsf&&rsf.data)||[]; } }catch(e){}
   CAMPUS.ctxKey=''+ctxId();CAMPUS.carregado=true;CAMPUS.carregando=false;
 }
@@ -4058,6 +4059,8 @@ function abrirApp(nome){
   if(na)na.classList.toggle('hidden',!souEquipe());
   var ni=document.getElementById('navClientesLbl');
   if(ni)ni.textContent=souAdmin()?'Clientes':'Minha carteira';
+  var me=document.getElementById('navMinhaEquipe');
+  if(me)me.classList.toggle('hidden',!(!souEquipe()&&CLIENTE&&CLIENTE.id&&!CLIENTE.membro));
   var nc=document.getElementById('navCrm');
   if(nc)nc.classList.toggle('hidden',!(souDono()||souAdmin()));
   var _cons=souConsultorPuro();
@@ -4601,7 +4604,7 @@ async function membRender(){ var body=document.getElementById('membBody'); if(!b
   try{ var r=await SB.rpc('cft_membro_listar',{p_cliente:MEMB_CLI}); var L=(r&&r.data)||[];
     if(!L.length){ body.innerHTML='<div style="font-size:12.5px;color:var(--cinza);padding:6px 0">Nenhum colaborador ainda.</div>'; return; }
     body.innerHTML='<div style="border:1px solid var(--cinza-cl);border-radius:10px;overflow:hidden;margin-bottom:4px">'+L.map(function(m,i){
-      return '<div style="display:flex;align-items:center;gap:8px;padding:9px 11px;'+(i?'border-top:1px solid var(--cinza-cl);':'')+'"><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">'+esc(m.nome||'\u2014')+(m.cargo?(' \u00b7 '+esc(m.cargo)):'')+'</div><div style="font-size:12px;color:var(--cinza);word-break:break-all">'+esc(m.email||'')+'</div></div><span style="font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;'+(m.tem_acesso?'background:#E3F4EA;color:#1D6B39':'background:#FFF3E0;color:#C55A11')+'">'+(m.tem_acesso?'entrou':'convidado')+'</span><button class="btn btn-ghost" style="padding:4px 8px;font-size:12px" onclick="membRemover(\''+m.id+'\')">Remover</button></div>';
+      return '<div style="display:flex;align-items:center;gap:8px;padding:9px 11px;'+(i?'border-top:1px solid var(--cinza-cl);':'')+'"><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">'+esc(m.nome||'\u2014')+(m.cargo?(' \u00b7 '+esc(m.cargo)):'')+'</div><div style="font-size:12px;color:var(--cinza);word-break:break-all">'+esc(m.email||'')+'</div></div><span style="font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;'+(m.tem_acesso?'background:#E3F4EA;color:#1D6B39':'background:#FFF3E0;color:#C55A11')+'">'+(m.ativo===false?'inativo':m.tem_acesso?'entrou':'convidado')+'</span><button class="btn btn-ghost" style="padding:4px 8px;font-size:12px" onclick="membStatus(\''+m.id+'\','+(m.ativo===false)+')">'+(m.ativo===false?'Reativar':'Inativar')+'</button></div>';
     }).join('')+'</div>';
   }catch(e){ body.innerHTML='<div style="color:var(--vermelho)">N\u00e3o consegui carregar.</div>'; } }
 async function membSalvar(){ var g=function(k){return (document.getElementById(k)||{}).value;};
@@ -4614,8 +4617,8 @@ async function membSalvar(){ var g=function(k){return (document.getElementById(k
     ['mbNome','mbCargo','mbEmail'].forEach(function(k){var e=document.getElementById(k);if(e)e.value='';});
     await membRender();
   }catch(e){authMsg('mbMsg','Falha de conex\u00e3o.');} }
-async function membRemover(mid){ if(!confirm('Remover este colaborador? Ele perde o acesso \u00e0 trilha da empresa.'))return;
-  try{ var r=await SB.rpc('cft_membro_remover',{p_id:mid}); if(r.error||!(r.data&&r.data.ok)){alert('N\u00e3o consegui remover.');return;} await membRender(); }catch(e){alert('Falha ao remover.');} }
+async function membStatus(mid,ativo){ if(!ativo&&!confirm('Inativar este colaborador? Ele perde o acesso. Nada é apagado.'))return;
+  try{ var r=await SB.rpc('cft_membro_status',{p_id:mid,p_ativo:ativo}); if(r.error||!(r.data&&r.data.ok)){alert('Não consegui salvar.');return;} await membRender(); }catch(e){alert('Falha ao salvar.')} }
 function clFind(id){for(var i=0;i<CL_ALL.length;i++)if(CL_ALL[i].id===id)return CL_ALL[i];return null;}
 function clEditAbrir(id){
   var c=clFind(id);if(!c)return;
